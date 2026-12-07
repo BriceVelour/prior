@@ -1,6 +1,9 @@
 /* Prior · le site (accueil, confidentialité, aide). Aucune police externe, aucun pisteur. */
 :root{--fond:#0B0C0E;--carte:#15171A;--texte:#F2F4F5;--doux:#A9B0B6;--vert:#00D494;--trait:rgba(255,255,255,.09)}
 @media (prefers-color-scheme: light){:root{--fond:#F5F7F6;--carte:#FFFFFF;--texte:#101214;--doux:#535A60;--vert:#007A55;--trait:rgba(16,18,20,.12)}}
+/* l'appli Prior dit au site le mode choisi par le pro (?theme=clair|sombre) : il passe avant celui du téléphone */
+html[data-t="clair"]{--fond:#F5F7F6;--carte:#FFFFFF;--texte:#101214;--doux:#535A60;--vert:#007A55;--trait:rgba(16,18,20,.12);color-scheme:light}
+html[data-t="sombre"]{--fond:#0B0C0E;--carte:#15171A;--texte:#F2F4F5;--doux:#A9B0B6;--vert:#00D494;--trait:rgba(255,255,255,.09);color-scheme:dark}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
 main{max-width:760px;margin:0 auto;padding:22px 20px 70px}

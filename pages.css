@@ -1,0 +1,71 @@
+/* Prior · les pages secondaires (guides, aide, confidentialité), en plus d'accueil.css : même barre, mêmes boutons, même pied. */
+
+/* langue sur une page d'une seule langue : deux liens au lieu de deux boutons */
+.langue a{padding:4px 11px;font-size:13px;font-weight:600;color:var(--doux);text-decoration:none}
+.langue a[aria-current]{background:var(--vert);color:var(--vert-fonce)}
+.barre nav a[aria-current="page"]{color:var(--texte)}
+
+/* la tête de page */
+.tete{background:var(--fond2);border-bottom:1px solid var(--trait)}
+.tete .w{padding-top:72px;padding-bottom:56px}
+.tete h1{font-size:clamp(38px,5.2vw,64px);line-height:1.02;margin:16px 0 18px;max-width:15em}
+.tete .chapeau{margin:0;max-width:34em}
+.tete .fil a{color:var(--vert);text-decoration:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font:13px ui-monospace,"SF Mono",Menlo,monospace;color:var(--pale)}
+.meta>span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--vert);margin-right:8px;vertical-align:1px}
+
+/* le corps : le texte et une colonne à côté */
+.corps{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;align-items:start;padding-top:64px;padding-bottom:96px}
+.corps.seul{grid-template-columns:minmax(0,1fr)}
+.texte{max-width:720px;font-size:18px;line-height:1.7}
+.texte>*:first-child{margin-top:0}
+.texte h2{font-size:clamp(24px,2.6vw,30px);line-height:1.2;letter-spacing:-.02em;margin:52px 0 12px}
+.texte p{margin:0 0 16px}
+.texte ul,.texte ol{padding-left:22px;margin:0 0 18px}
+.texte li{margin:9px 0}.texte li::marker{color:var(--vert)}
+.texte b{color:var(--texte)}
+.avis{font-size:14px;color:var(--pale);border-top:1px solid var(--trait);padding-top:20px;margin-top:48px}
+.cote{position:sticky;top:92px;display:grid;gap:16px}
+
+/* les cartes */
+.carte{background:var(--carte);border:1px solid var(--trait);border-radius:22px;padding:24px}
+.carte h3{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+.carte p{color:var(--doux);font-size:15px;margin:0 0 18px}
+.carte .btn{width:100%;justify-content:center}
+.carte .petit-mot{display:block;text-align:center;font-size:13px;color:var(--pale);margin-top:12px}
+.carte.cta{padding:0;overflow:hidden}
+.carte.cta .ecran{display:block;width:100%;height:250px;object-fit:cover;object-position:top;border-bottom:1px solid var(--trait)}
+.carte.cta .dedans{padding:22px 24px 24px}
+.carte .n,.point .n,.guide-g .n{font:600 12px ui-monospace,"SF Mono",Menlo,monospace;color:var(--vert);letter-spacing:.14em;text-transform:uppercase}
+.contact a{font-weight:600}
+
+/* confidentialité */
+.bref-g{background:var(--carte);border:1px solid var(--vert);border-radius:22px;padding:26px 28px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;letter-spacing:-.01em;margin:0 0 28px}
+.bref-g strong{color:var(--vert)}
+.points{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.point{background:var(--carte);border:1px solid var(--trait);border-radius:20px;padding:22px 24px}
+.point b{display:block;font-size:17px;margin:8px 0 6px}
+.point p{margin:0;color:var(--doux);font-size:15px;line-height:1.6}
+.point.large{grid-column:1/-1}
+
+/* aide */
+.corps .faq{max-width:none}
+.corps details:first-child{padding-top:0}
+
+/* la page des guides */
+.grille-guides{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.guide-g{display:flex;flex-direction:column;min-height:250px;background:var(--carte);border:1px solid var(--trait);border-radius:24px;padding:28px 30px;text-decoration:none;color:var(--texte);transition:border-color .2s,transform .2s}
+.guide-g:hover{border-color:var(--vert);transform:translateY(-3px)}
+.guide-g b{display:block;font-size:clamp(22px,2.3vw,27px);line-height:1.2;letter-spacing:-.02em;margin:12px 0 10px}
+.guide-g span.r{color:var(--doux);font-size:16px}
+.guide-g .lire{margin-top:auto;padding-top:22px;color:var(--vert);font-weight:700;font-size:15px}
+.autres{margin-top:56px}
+.autres h2{font-size:22px;margin:0 0 16px}
+
+@media(max-width:900px){
+  .tete .w{padding-top:44px;padding-bottom:40px}
+  .corps{grid-template-columns:1fr;gap:40px;padding-top:44px;padding-bottom:64px}
+  .cote{position:static}
+  .points,.grille-guides{grid-template-columns:1fr}
+  .guide-g{min-height:0}
+}

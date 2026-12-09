@@ -9,58 +9,86 @@
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="fr" href="?lang=fr">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../accueil.css"><link rel="stylesheet" href="../pages.css">
 <script src="../langue.js"></script>
 </head>
 <body>
+<header class="barre"><div class="w">
+  <a class="marque" href="../"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22.37" fill="#121417"/><path fill="#F3F2F0" fill-rule="evenodd" d="M26.4 81.4V17.8H50A21.68 21.68 0 0 1 50 61.1H40.4V81.4ZM40.4 31.8H50A7.62 7.62 0 0 1 50 47.1H40.4Z"/><circle cx="66.6" cy="74.4" r="7.42" fill="#00D494"/></svg>Prior</a>
+  <nav>
+    <a class="cache" href="../#comment"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></a>
+    <a class="cache" href="../#rapport"><span lang="en">The report</span><span lang="fr">Le rapport</span></a>
+    <a class="cache" href="../#prix"><span lang="en">Pricing</span><span lang="fr">Prix</span></a>
+    <a class="cache" href="../guides/">Guides</a>
+    <span class="langue" role="group" aria-label="Language / Langue"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="fr" aria-pressed="false">FR</button></span>
+    <a class="btn petit" href="../#prix"><span lang="en">Free trial</span><span lang="fr">Essai gratuit</span></a>
+  </nav>
+</div></header>
 <main>
-  <header class="barre">
-    <a class="marque" href="../"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22.37" fill="#121417"/><path fill="#F3F2F0" fill-rule="evenodd" d="M26.4 81.4V17.8H50A21.68 21.68 0 0 1 50 61.1H40.4V81.4ZM40.4 31.8H50A7.62 7.62 0 0 1 50 47.1H40.4Z"/><circle cx="66.6" cy="74.4" r="7.42" fill="#00D494"/></svg>Prior</a>
-    <nav><a href="../guides/">Guides</a><a href="../support/"><span lang="en">Help</span><span lang="fr">Aide</span></a><a href="../privacy/" aria-current="page"><span lang="en">Privacy</span><span lang="fr">Confidentialité</span></a>
-      <span class="langue" role="group" aria-label="Language / Langue"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="fr" aria-pressed="false">FR</button></span>
-    </nav>
-  </header>
-  <div lang="en">
-    <h1>Privacy Policy</h1>
-    <p class="maj">Last updated: December 7, 2026</p>
-    <div class="bref"><strong>In short:</strong> Prior collects no personal data. There is no account and no server.</div>
-    <ul>
-      <li><b>Photos, reports and signatures</b> are stored only on your iPhone. If you turn on “Keep reports in iCloud” in Settings, they are also kept in your own iCloud Drive. It is off until you turn it on. We cannot see them.</li>
-      <li><b>Camera:</b> used only to photograph the vehicle during a check-in.</li>
-      <li><b>Sharing:</b> a PDF leaves your iPhone only when you choose to send it (text, email, Files).</li>
-      <li><b>Business name search:</b> when you type your business name in Settings, the text you type is sent to Apple Maps to suggest real businesses. Nothing else is sent, and we receive nothing. Your logo stays on your iPhone.</li>
-      <li><b>Reminder:</b> if you start a free trial, Prior can schedule a reminder notification on your iPhone 2 days before it ends. It is created on the device; nothing is sent.</li>
-      <li><b>Payments:</b> subscriptions are handled by Apple. We receive no card or payment details.</li>
-      <li><b>No tracking, no ads, no analytics, no third-party AI.</b></li>
-      <li><b>Your customers’ information</b> (name, vehicle, plate, photos, signature) stays on your iPhone, and in your iCloud only if you turn it on. Prior has no access to it. You are responsible for it: tell your customers what you keep, and keep it only as long as you need.</li>
-      <li><b>Your rights:</b> you can delete any report in the app, and export every PDF at any time.</li>
-      <li><b>Contact</b> (person in charge of privacy): <a href="mailto:prior.support@icloud.com">prior.support@icloud.com</a></li>
-    </ul>
+<div class="tete"><div class="w">
+  <div class="kick"><span lang="en">Privacy</span><span lang="fr">Confidentialité</span></div>
+  <h1 lang="en">Privacy Policy</h1><h1 lang="fr">Politique de confidentialité</h1>
+  <p class="chapeau"><span lang="en">Your photos, your reports and your customers’ signatures stay with you. Here is exactly what Prior does, and does not do.</span><span lang="fr">Vos photos, vos rapports et les signatures de vos clients restent chez vous. Voici exactement ce que Prior fait, et ne fait pas.</span></p>
+  <div class="meta"><span lang="en">Last updated: December 7, 2026</span><span lang="fr">Mise à jour : 7 décembre 2026</span><span><span lang="en">No account · No server</span><span lang="fr">Aucun compte · Aucun serveur</span></span></div>
+</div></div>
+<div class="w corps">
+  <div>
+    <div lang="en">
+      <div class="bref-g"><strong>In short:</strong> Prior collects no personal data. There is no account and no server.</div>
+      <div class="points">
+        <div class="point"><span class="n">01</span><b>Photos, reports and signatures</b><p>Are stored only on your iPhone. If you turn on “Keep reports in iCloud” in Settings, they are also kept in your own iCloud Drive. It is off until you turn it on. We cannot see them.</p></div>
+        <div class="point"><span class="n">02</span><b>Camera</b><p>Used only to photograph the vehicle during a check-in.</p></div>
+        <div class="point"><span class="n">03</span><b>Sharing</b><p>A PDF leaves your iPhone only when you choose to send it (text, email, Files).</p></div>
+        <div class="point"><span class="n">04</span><b>Business name search</b><p>When you type your business name in Settings, the text you type is sent to Apple Maps to suggest real businesses. Nothing else is sent, and we receive nothing. Your logo stays on your iPhone.</p></div>
+        <div class="point"><span class="n">05</span><b>Reminder</b><p>If you start a free trial, Prior can schedule a reminder notification on your iPhone 2 days before it ends. It is created on the device; nothing is sent.</p></div>
+        <div class="point"><span class="n">06</span><b>Payments</b><p>Subscriptions are handled by Apple. We receive no card or payment details.</p></div>
+        <div class="point large"><span class="n">07</span><b>No tracking, no ads, no analytics, no third-party AI.</b></div>
+        <div class="point"><span class="n">08</span><b>Your customers’ information (name, vehicle, plate, photos, signature)</b><p>Stays on your iPhone, and in your iCloud only if you turn it on. Prior has no access to it. You are responsible for it: tell your customers what you keep, and keep it only as long as you need.</p></div>
+        <div class="point"><span class="n">09</span><b>Your rights</b><p>You can delete any report in the app, and export every PDF at any time.</p></div>
+        <div class="point"><span class="n">10</span><b>Contact (person in charge of privacy)</b><p><a href="mailto:prior.support@icloud.com">prior.support@icloud.com</a></p></div>
+      </div>
+    </div>
+    <div lang="fr">
+      <div class="bref-g"><strong>En bref :</strong> Prior ne collecte aucune donnée personnelle. Il n’y a ni compte ni serveur.</div>
+      <div class="points">
+        <div class="point"><span class="n">01</span><b>Photos, rapports et signatures</b><p>Restent sur votre iPhone. Si vous allumez « Garder les rapports dans iCloud » dans les Réglages, ils sont aussi gardés dans votre propre iCloud Drive. C’est éteint tant que vous ne l’allumez pas. Nous ne pouvons pas les voir.</p></div>
+        <div class="point"><span class="n">02</span><b>Appareil photo</b><p>Sert seulement à photographier le véhicule pendant une réception.</p></div>
+        <div class="point"><span class="n">03</span><b>Partage</b><p>Un PDF ne quitte votre iPhone que lorsque vous choisissez de l’envoyer (texto, courriel, Fichiers).</p></div>
+        <div class="point"><span class="n">04</span><b>Recherche du nom de l’entreprise</b><p>Quand vous tapez le nom de votre entreprise dans les Réglages, le texte tapé est envoyé à Plans d’Apple pour proposer les vraies entreprises. Rien d’autre n’est envoyé, et nous ne recevons rien. Votre logo reste sur votre iPhone.</p></div>
+        <div class="point"><span class="n">05</span><b>Rappel</b><p>Si vous commencez l’essai gratuit, Prior peut programmer une notification sur votre iPhone 2 jours avant la fin. Elle est créée sur l’appareil ; rien n’est envoyé.</p></div>
+        <div class="point"><span class="n">06</span><b>Paiements</b><p>Les abonnements sont gérés par Apple. Nous ne recevons aucune donnée de carte.</p></div>
+        <div class="point large"><span class="n">07</span><b>Aucun suivi, aucune pub, aucune mesure d’audience, aucune IA tierce.</b></div>
+        <div class="point"><span class="n">08</span><b>Les renseignements de vos clients (nom, véhicule, plaque, photos, signature)</b><p>Restent sur votre iPhone, et dans votre iCloud seulement si vous l’allumez. Prior n’y a pas accès. Vous en êtes responsable : informez vos clients de ce que vous gardez, et gardez-le le temps nécessaire.</p></div>
+        <div class="point"><span class="n">09</span><b>Vos droits</b><p>Vous pouvez supprimer un rapport dans l’appli et exporter chaque PDF à tout moment (portabilité, Loi 25 au Québec, RGPD en Europe).</p></div>
+        <div class="point"><span class="n">10</span><b>Contact (responsable de la protection des renseignements personnels)</b><p><a href="mailto:prior.support@icloud.com">prior.support@icloud.com</a></p></div>
+      </div>
+    </div>
   </div>
-  <div lang="fr">
-    <h1>Politique de confidentialité</h1>
-    <p class="maj">Mise à jour : 7 décembre 2026</p>
-    <div class="bref"><strong>En bref :</strong> Prior ne collecte aucune donnée personnelle. Il n’y a ni compte ni serveur.</div>
-    <ul>
-      <li><b>Photos, rapports et signatures</b> restent sur votre iPhone. Si vous allumez « Garder les rapports dans iCloud » dans les Réglages, ils sont aussi gardés dans votre propre iCloud Drive. C’est éteint tant que vous ne l’allumez pas. Nous ne pouvons pas les voir.</li>
-      <li><b>Appareil photo :</b> sert seulement à photographier le véhicule pendant une réception.</li>
-      <li><b>Partage :</b> un PDF ne quitte votre iPhone que lorsque vous choisissez de l’envoyer (texto, courriel, Fichiers).</li>
-      <li><b>Recherche du nom de l’entreprise :</b> quand vous tapez le nom de votre entreprise dans les Réglages, le texte tapé est envoyé à Plans d’Apple pour proposer les vraies entreprises. Rien d’autre n’est envoyé, et nous ne recevons rien. Votre logo reste sur votre iPhone.</li>
-      <li><b>Rappel :</b> si vous commencez l’essai gratuit, Prior peut programmer une notification sur votre iPhone 2 jours avant la fin. Elle est créée sur l’appareil ; rien n’est envoyé.</li>
-      <li><b>Paiements :</b> les abonnements sont gérés par Apple. Nous ne recevons aucune donnée de carte.</li>
-      <li><b>Aucun suivi, aucune pub, aucune mesure d’audience, aucune IA tierce.</b></li>
-      <li><b>Les renseignements de vos clients</b> (nom, véhicule, plaque, photos, signature) restent sur votre iPhone, et dans votre iCloud seulement si vous l’allumez. Prior n’y a pas accès. Vous en êtes responsable : informez vos clients de ce que vous gardez, et gardez-le le temps nécessaire.</li>
-      <li><b>Vos droits :</b> vous pouvez supprimer un rapport dans l’appli et exporter chaque PDF à tout moment (portabilité, Loi 25 au Québec, RGPD en Europe).</li>
-      <li><b>Contact</b> (responsable de la protection des renseignements personnels) : <a href="mailto:prior.support@icloud.com">prior.support@icloud.com</a></li>
-    </ul>
-  </div>
-  <footer>
-    <span>© 2026 Prior</span>
+  <aside class="cote">
+    <div class="carte contact">
+      <span class="n"><span lang="en">Contact</span><span lang="fr">Contact</span></span>
+      <h3><span lang="en">A question? Write to us.</span><span lang="fr">Une question ? Écrivez-nous.</span></h3>
+      <p><span lang="en">We read every message and answer within two business days.</span><span lang="fr">Nous lisons chaque message et répondons en deux jours ouvrables.</span></p>
+      <a class="btn creux" href="mailto:prior.support@icloud.com">prior.support@icloud.com</a>
+    </div>
+    <div class="carte">
+      <span class="n"><span lang="en">7 days free</span><span lang="fr">7 jours gratuits</span></span>
+      <h3><span lang="en">Prior, the check-in that protects you.</span><span lang="fr">Prior, la réception qui vous protège.</span></h3>
+      <p><span lang="en">8 guided photos, the marks already there, the customer’s signature and a PDF.</span><span lang="fr">8 photos guidées, les marques déjà là, la signature du client et un PDF.</span></p>
+      <a class="btn" href="../#prix"><span lang="en">See pricing</span><span lang="fr">Voir les prix</span></a>
+    </div>
+  </aside>
+</div>
+</main>
+<footer><div class="w">
+  <div class="liens"><span>© 2026 Prior</span>
+    <a href="../guides/">Guides</a>
     <a href="../support/"><span lang="en">Help</span><span lang="fr">Aide</span></a>
     <a href="../privacy/"><span lang="en">Privacy</span><span lang="fr">Confidentialité</span></a>
     <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"><span lang="en">Terms of Use</span><span lang="fr">Conditions d’utilisation</span></a>
-    <a href="mailto:prior.support@icloud.com">prior.support@icloud.com</a>
-  </footer>
-</main>
+    <a href="mailto:prior.support@icloud.com">prior.support@icloud.com</a></div>
+  <p class="credit"><span lang="en">Car in the images: </span><span lang="fr">Auto des images : </span>« Cadillac XT6 Luxury 2023 (free), 3DShowroom, Sketchfab, CC-BY 4.0, modifié (emblèmes retirés) » · <a href="https://sketchfab.com/3d-models/cadillac-xt6-luxury-2023-free-b6a0be0c32e343b4812ec47660142824">Sketchfab</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>. <span lang="en">Names and plates are made up.</span><span lang="fr">Noms et plaques inventés.</span></p>
+</div></footer>
+<script>addEventListener("scroll",function(){document.querySelector(".barre").classList.toggle("ombre",scrollY>8)},{passive:true})</script>
 </body>
 </html>

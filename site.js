@@ -117,7 +117,7 @@
     var prix = 119.99;
     function calc() {
       var v = +curseur.value, f = fr();
-      document.querySelectorAll(".cout-val").forEach(function (x) { x.textContent = f ? v.toLocaleString("fr-CA") + " $" : "$" + v.toLocaleString("en-US"); });
+      document.querySelectorAll(".cout-val").forEach(function (x) { x.textContent = f ? v.toLocaleString("fr-CA") + " $ US" : "US$" + v.toLocaleString("en-US"); });
       var fois = v / prix;
       var txt = fois < 1 ? (f ? (fois * 100).toFixed(0) + " %" : (fois * 100).toFixed(0) + "%") : (f ? fois.toFixed(1).replace(".", ",") : fois.toFixed(1)) + " ×";
       document.querySelectorAll(".fois").forEach(function (x) { x.textContent = txt; });

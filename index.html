@@ -19,7 +19,7 @@
 <meta name="apple-itunes-app" content="app-id=6844803716">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="media/affiche.jpg">
-<link rel="stylesheet" href="accueil.css?v=20261209f">
+<link rel="stylesheet" href="accueil.css?v=20261209k">
 <script src="langue.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Prior","operatingSystem":"iOS","applicationCategory":"BusinessApplication","description":"Vehicle check-in app for auto detailers: 8 guided photos, existing damage marked, customer signature and a PDF condition report. No account.","inLanguage":["en","fr"],"url":"https://priorapp.app/","image":"https://priorapp.app/media/partage.jpg"}</script>
 </head>
@@ -183,17 +183,24 @@
     <div class="feuille vient">
       <img src="media/rapport/rapport-en.jpg" alt="Sample Prior report, page 1" lang="en"><img src="media/rapport/rapport-fr.jpg" alt="Exemple de rapport Prior, page 1" lang="fr">
       <span class="cache"></span><canvas lang="en"></canvas><canvas lang="fr"></canvas>
+      <div class="ov ov-nom" hidden><i class="rond"></i><b class="nom"></b></div>
+      <div class="ov ov-date" hidden></div>
+      <div class="ov ov-signe" hidden></div>
     </div>
     <div class="vient">
       <h2 lang="en">The report your <em>customer signs</em></h2><h2 lang="fr">Le rapport que votre <em>client signe</em></h2>
       <ul class="coche" lang="en"><li>Your business name and logo on top</li><li>The car diagram, every mark numbered</li><li>The photo and time of each mark</li><li>The customer’s signature and the date</li></ul>
       <ul class="coche" lang="fr"><li>Votre nom d’entreprise et votre logo en haut</li><li>Le schéma de l’auto, chaque marque numérotée</li><li>La photo et l’heure de chaque marque</li><li>La signature du client et la date</li></ul>
       <div class="essai">
-        <div class="t"><b lang="en">Try it: sign here</b><b lang="fr">Essayez : signez ici</b><button type="button" class="lien efface"><span lang="en">Clear</span><span lang="fr">Effacer</span></button></div>
+        <label class="ent" for="entreprise"><b lang="en">Try it: your business name</b><b lang="fr">Essayez : votre nom d’entreprise</b></label>
+        <input type="text" id="entreprise" maxlength="40" autocomplete="organization" spellcheck="false" enterkeyhint="done">
+        <p class="local" lang="en">Nothing is sent: it all happens in your browser.</p><p class="local" lang="fr">Rien n’est envoyé : tout se passe dans votre navigateur.</p>
+        <div class="t"><b lang="en">Then sign here</b><b lang="fr">Puis signez ici</b><button type="button" class="lien efface"><span lang="en">Clear</span><span lang="fr">Effacer</span></button></div>
         <div class="pad-ligne"><canvas class="pad" aria-label="Signature"></canvas></div>
       </div>
       <a class="btn" href="media/rapport/exemple-rapport-en.pdf" target="_blank" rel="noopener" lang="en">Open the sample PDF</a>
       <a class="btn" href="media/rapport/exemple-rapport-fr.pdf" target="_blank" rel="noopener" lang="fr">Ouvrir l’exemple en PDF</a>
+      <button type="button" class="btn creux imprime" hidden><span lang="en">Save my page 1 as PDF</span><span lang="fr">Enregistrer ma page 1 en PDF</span></button>
     </div>
   </div>
 </div></section>
@@ -207,13 +214,15 @@
     <div class="entree">
       <label for="cout"><span lang="en">A repair the customer blames on you</span><span lang="fr">Une réparation que le client vous reproche</span></label>
       <div class="val cout-val">US$500</div>
-      <input type="range" id="cout" min="150" max="3000" step="50" value="500">
-      <div class="bornes"><span>150</span><span>3 000</span></div>
+      <div class="piste-cout"><input type="range" id="cout" min="150" max="5000" step="any" value="500"><div class="crans" aria-hidden="true"></div></div>
+      <div class="bornes"><span>150</span><span>5 000</span></div>
+      <div class="vrais-montants" role="group" aria-label="Real judgments / Vrais jugements"><span class="t"><span lang="en">Real judgments</span><span lang="fr">Vrais jugements</span></span></div>
     </div>
     <div class="resultat">
       <div class="gros fois">4.2 ×</div>
-      <p lang="en">That’s how many times one avoided claim covers a year of Prior (US$119.99).</p>
-      <p lang="fr">C’est le nombre de fois qu’une seule réclamation évitée paie une année de Prior (119,99 $ US).</p>
+      <p class="general" lang="en">That’s how many times one avoided claim covers a year of Prior (US$119.99).</p>
+      <p class="general" lang="fr">C’est le nombre de fois qu’une seule réclamation évitée paie une année de Prior (119,99 $ US).</p>
+      <div class="cas-reel" hidden><p class="cas-txt"></p><a class="src cas-src" target="_blank" rel="noopener"></a><p class="cas-note"></p></div>
     </div>
   </div>
 </div></section>
@@ -315,8 +324,8 @@
     <a href="privacy/"><span lang="en">Privacy</span><span lang="fr">Confidentialité</span></a>
     <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"><span lang="en">Terms of Use</span><span lang="fr">Conditions d’utilisation</span></a>
     <a href="mailto:prior.support@icloud.com">prior.support@icloud.com</a></div>
-  <p class="credit"><span lang="en">Car in the images: </span><span lang="fr">Auto des images : </span>« Cadillac XT6 Luxury 2023 (free), 3DShowroom, Sketchfab, CC-BY 4.0, modifié (emblèmes retirés) » · <a href="https://sketchfab.com/3d-models/cadillac-xt6-luxury-2023-free-b6a0be0c32e343b4812ec47660142824">Sketchfab</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>. <span lang="en">Names and plates are made up.</span><span lang="fr">Noms et plaques inventés.</span></p>
+  <p class="credit"><span lang="en">Car in the images: </span><span lang="fr">Auto des images : </span>« Cadillac XT6 Luxury 2023 (free), 3DShowroom, Sketchfab, CC-BY 4.0 » <span lang="en">(modified: badges removed)</span><span lang="fr">(modifiée : emblèmes retirés)</span> · <a href="https://sketchfab.com/3d-models/cadillac-xt6-luxury-2023-free-b6a0be0c32e343b4812ec47660142824">Sketchfab</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>. <span lang="en">Names and plates are made up.</span><span lang="fr">Noms et plaques inventés.</span></p>
 </div></footer>
-<script src="site.js?v=20261209f"></script>
+<script src="site.js?v=20261209k"></script>
 </body>
 </html>

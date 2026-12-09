@@ -123,16 +123,116 @@
     new MutationObserver(function () { setTimeout(taille, 0); feuille.classList.remove("signee"); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-l"] });
   }
 
-  // ---- le calcul : une réclamation évitée ----
+  // ---- le rapport à son nom : le nom tapé, les dates d'aujourd'hui, rien ne quitte le navigateur ----
+  var champ = document.querySelector("#entreprise");
+  if (champ) {
+    var fe = document.querySelector(".feuille"), ovNom = fe.querySelector(".ov-nom"), ovDate = fe.querySelector(".ov-date"), ovSigne = fe.querySelector(".ov-signe");
+    var rond = ovNom.querySelector(".rond"), nom = ovNom.querySelector(".nom"), imprime = document.querySelector(".imprime");
+    var MOIS = { fr: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+                 frc: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+                 en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+                 enc: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] };
+    var PETITS = ["de", "du", "des", "la", "le", "les", "l", "d", "et", "the", "and", "of", "&"];
+    function quand(d, court) {
+      var f = fr(), j = d.getDate(), m = d.getMonth(), a = d.getFullYear(), h = d.getHours(), mi = ("0" + d.getMinutes()).slice(-2);
+      if (f) return j + " " + MOIS[court ? "frc" : "fr"][m] + " " + a + " à " + h + ":" + mi;
+      return MOIS[court ? "enc" : "en"][m] + " " + j + ", " + a + " at " + ((h % 12) || 12) + ":" + mi + (h < 12 ? " AM" : " PM");
+    }
+    function initiales(t) {
+      var mots = t.split(/[\s'’\-]+/).filter(function (w) { return w && PETITS.indexOf(w.toLowerCase()) < 0 && /[\p{L}\p{N}]/u.test(w); });
+      return mots.slice(0, 2).map(function (w) { return w.match(/[\p{L}\p{N}]/u)[0].toUpperCase(); }).join("");
+    }
+    function ajuste() {
+      nom.style.fontSize = "";
+      var place = ovNom.clientWidth - rond.offsetWidth - parseFloat(getComputedStyle(ovNom).columnGap || 0) - parseFloat(getComputedStyle(ovNom).paddingLeft) - 4;
+      var large = nom.scrollWidth;
+      if (large > place && large > 0) nom.style.fontSize = (parseFloat(getComputedStyle(nom).fontSize) * place / large) + "px";
+    }
+    var signeA = null;
+    function remplis() {
+      var t = champ.value.trim(), signe = fe.classList.contains("signee");
+      champ.placeholder = fr() ? "Le nom de votre entreprise" : "Your business name";
+      ovNom.hidden = !t;
+      if (t) { nom.textContent = t; rond.textContent = initiales(t) || "?"; ajuste(); }
+      ovDate.hidden = !(t || signe);
+      if (!ovDate.hidden) ovDate.textContent = quand(new Date(), false);
+      if (signe && !signeA) signeA = new Date();
+      if (!signe) signeA = null;
+      ovSigne.hidden = !signe;
+      if (signe) ovSigne.textContent = quand(signeA, true);
+      imprime.hidden = !t;
+    }
+    champ.addEventListener("input", remplis);
+    champ.addEventListener("keydown", function (e) { if (e.key === "Enter") champ.blur(); });
+    // au téléphone, le rapport est au-dessus du champ : on le montre dès que le nom est tapé
+    champ.addEventListener("change", function () {
+      if (champ.value.trim() && matchMedia("(max-width: 900px)").matches) fe.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+    new MutationObserver(remplis).observe(fe, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(function () { setTimeout(remplis, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-l"] });
+    addEventListener("resize", function () { if (!ovNom.hidden) ajuste(); });
+    imprime.addEventListener("click", function () {
+      document.documentElement.classList.add("impression");
+      window.print();
+    });
+    addEventListener("afterprint", function () { document.documentElement.classList.remove("impression"); });
+    remplis();
+  }
+
+  // ---- le calcul : une réclamation évitée, et le curseur qui s'arrête sur les vrais jugements ----
   var curseur = document.querySelector("#cout");
   if (curseur) {
-    var prix = 119.99;
+    var prix = 119.99, TAUX = 0.65; // 1 $ CA compté au plus bas, pour ne rien gonfler
+    var CAS = [
+      { v: 1331.70, src: "2024 BCCRT 491", url: "https://decisions.civilresolutionbc.ca/crt/crtd/en/526203/1/document.do",
+        fr: "Un client réclamait ce remboursement à une entreprise d’esthétique auto. Aucune photo : toutes ses demandes sont rejetées.",
+        en: "A customer wanted this refund from a detailing business. No photos: every claim was dismissed." },
+      { v: 1800, src: "2018 BCCRT 365", url: "https://decisions.civilresolutionbc.ca/crt/crtd/en/316684/1/document.do",
+        fr: "Un conducteur réclamait ce montant à un lave-auto. La vidéo du lave-auto l’a montré : demande rejetée.",
+        en: "A driver claimed this from a car wash. The car wash’s own video showed what happened: dismissed." },
+      { v: 2032.35, src: { fr: "Tribunal de la C.-B. · Daily Hive, 16 sept. 2026", en: "B.C. tribunal · Daily Hive, Sept. 16, 2026" }, url: "https://dailyhive.com/vancouver/bc-car-wash-tribunal-damage",
+        fr: "Le client avait des photos d’avant, pas le lave-auto : il a dû payer ce montant.",
+        en: "The customer had photos from before, the car wash didn’t: it had to pay this." },
+      { v: 5000, src: "2022 BCCRT 243", url: "https://decisions.civilresolutionbc.ca/crt/crtd/en/521092/1/document.do",
+        fr: "Réclamés à un lave-auto pour de la peinture écaillée. Sans photo d’avant ni date, la demande est rejetée.",
+        en: "Claimed from a car wash for chipped paint. No photo from before, no date: the claim was dismissed." }
+    ];
+    var min = +curseur.min, max = +curseur.max, crans = document.querySelector(".crans"), rangee = document.querySelector(".vrais-montants");
+    var bloc = document.querySelector(".cas-reel"), generaux = document.querySelectorAll(".resultat .general");
+    function argent(v, f, ca) {
+      var d = v % 1 ? 2 : 0;
+      if (f) return v.toLocaleString("fr-CA", { minimumFractionDigits: d, maximumFractionDigits: d }) + (ca ? " $ CA" : " $ US");
+      return (ca ? "CA$" : "US$") + v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+    var boutons = CAS.map(function (c, k) {
+      var t = document.createElement("i"); t.style.left = ((c.v - min) / (max - min) * 100) + "%"; crans.appendChild(t);
+      var b = document.createElement("button"); b.type = "button";
+      b.addEventListener("click", function () { curseur.value = c.v; calc(); });
+      rangee.appendChild(b); return b;
+    });
     function calc() {
-      var v = +curseur.value, f = fr();
-      document.querySelectorAll(".cout-val").forEach(function (x) { x.textContent = f ? v.toLocaleString("fr-CA") + " $ US" : "US$" + v.toLocaleString("en-US"); });
-      var fois = v / prix;
-      var txt = fois < 1 ? (f ? (fois * 100).toFixed(0) + " %" : (fois * 100).toFixed(0) + "%") : (f ? fois.toFixed(1).replace(".", ",") : fois.toFixed(1)) + " ×";
-      document.querySelectorAll(".fois").forEach(function (x) { x.textContent = txt; });
+      var v = +curseur.value, f = fr(), cas = null;
+      CAS.forEach(function (c) { if (Math.abs(v - c.v) <= (max - min) * 0.012) cas = c; });
+      if (cas && v !== cas.v) { curseur.value = cas.v; v = cas.v; }
+      if (!cas) v = Math.round(v / 10) * 10;
+      document.querySelectorAll(".cout-val").forEach(function (x) { x.textContent = argent(v, f, !!cas); });
+      boutons.forEach(function (b, k) { b.textContent = argent(CAS[k].v, f, true); b.classList.toggle("on", CAS[k] === cas); b.setAttribute("aria-pressed", String(CAS[k] === cas)); });
+      [].forEach.call(crans.children, function (t, k) { t.classList.toggle("on", CAS[k] === cas); });
+      var txt;
+      if (cas) {
+        var n = Math.floor(cas.v * TAUX / prix);
+        txt = f ? "au moins " + n + " ×" : "at least " + n + "×";
+        bloc.hidden = false;
+        bloc.querySelector(".cas-txt").textContent = f ? cas.fr : cas.en;
+        var s = bloc.querySelector(".cas-src"); s.href = cas.url; s.textContent = typeof cas.src === "string" ? cas.src : cas.src[f ? "fr" : "en"];
+        bloc.querySelector(".cas-note").textContent = f ? "Montant en dollars canadiens, compté au plus bas (1 $ CA = 0,65 $ US) pour ne rien gonfler." : "Amount in Canadian dollars, counted low (CA$1 = US$0.65) so nothing is inflated.";
+      } else {
+        var fois = v / prix;
+        txt = fois < 1 ? (fois * 100).toFixed(0) + (f ? " %" : "%") : (f ? fois.toFixed(1).replace(".", ",") : fois.toFixed(1)) + " ×";
+        bloc.hidden = true;
+      }
+      generaux.forEach(function (p) { p.classList.toggle("cache-cas", !!cas); });
+      document.querySelectorAll(".fois").forEach(function (x) { x.textContent = txt; x.classList.toggle("cas", !!cas); });
     }
     curseur.addEventListener("input", calc);
     new MutationObserver(calc).observe(document.documentElement, { attributes: true, attributeFilter: ["data-l"] });

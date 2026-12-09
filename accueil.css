@@ -269,7 +269,7 @@ footer a{color:var(--doux)}
 .bientot{padding:9px 20px}
 .langue button{padding:8px 12px}
 .barre nav .btn{white-space:nowrap}
-footer .liens a{display:inline-block;padding:8px 0}
+footer .liens{align-items:center}footer .liens a{display:inline-block;padding:8px 0}
 section.fort{padding:140px 0}section.leger{padding:72px 0}
 .faits{gap:0;margin-bottom:40px;border-top:1px solid var(--trait)}
 .fait{border:0;border-radius:0;border-left:1px solid var(--trait);padding:22px 24px}
@@ -318,9 +318,58 @@ th,td{padding-left:0}
   .etape h3{font-size:24px}.etape p{font-size:16px}
   .calcul .entree{padding-right:0}
   .calcul .resultat{border-left:0;border-top:1px solid var(--trait);padding:28px 0 0}
+  .vrais-montants{display:grid;grid-template-columns:1fr 1fr}.vrais-montants .t{grid-column:1/-1}
   .prix-grille{grid-template-columns:1fr;gap:28px}
   .forfait .v{font-size:38px}
   .fin{margin-top:0}
   .guides{gap:0}
   .appel{padding:104px 0}
 }
+
+/* le curseur s'arrête sur les vrais jugements (idée de la critique, 09/12/2026) */
+.piste-cout{position:relative}
+.piste-cout input[type=range]{position:relative;z-index:1}
+.crans{position:absolute;left:9px;right:9px;top:50%;height:0;pointer-events:none}
+.crans i{position:absolute;top:-1px;width:2px;height:16px;margin-left:-1px;transform:translateY(-50%);background:var(--pale);border-radius:999px;transition:background .25s,height .25s}
+.crans i.on{background:var(--vert);height:22px}
+.vrais-montants{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px}
+.vrais-montants .t{width:100%;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);margin-bottom:2px}
+.vrais-montants button{font:600 12px ui-monospace,Menlo,monospace;color:var(--doux);background:none;border:1px solid var(--trait);border-radius:999px;padding:0 11px;min-height:40px;white-space:nowrap;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.vrais-montants button:hover{color:var(--texte);border-color:var(--doux)}
+.vrais-montants button.on{color:var(--vert);border-color:var(--vert);background:color-mix(in srgb,var(--vert) 10%,transparent)}
+.resultat .general.cache-cas{display:none}
+.cas-reel p{margin:0}
+.cas-reel .cas-txt{color:var(--texte);font-size:16px;line-height:1.55;max-width:42ch}
+.cas-reel .cas-src{display:inline-block;margin:10px 0 8px;font:500 12px ui-monospace,Menlo,monospace;color:var(--pale);text-decoration:underline;text-underline-offset:3px}
+.cas-reel .cas-note{font-size:13px;color:var(--pale);line-height:1.5;max-width:46ch}
+
+
+/* le rapport à son nom (idée de la critique, 09/12/2026) : mesures prises sur l'image du rapport (849 × 1100) */
+.feuille{container-type:inline-size}
+.ov{position:absolute;--p:calc(100cqw / 849);background:#fff;color:#111;box-sizing:border-box;animation:ov-vient .35s ease-out}
+.ov[hidden]{display:none}
+@keyframes ov-vient{from{opacity:0}to{opacity:1}}
+.ov-nom{left:calc(50 * var(--p));top:calc(44 * var(--p));width:calc(430 * var(--p));height:calc(70 * var(--p));padding-left:calc(6 * var(--p));display:flex;align-items:center;column-gap:calc(16 * var(--p));overflow:hidden}
+.ov-nom .rond{flex:none;width:calc(58 * var(--p));height:calc(58 * var(--p));border-radius:50%;background:#12334E;color:#fff;display:grid;place-items:center;font:700 calc(21 * var(--p))/1 -apple-system,system-ui,sans-serif;font-style:normal;letter-spacing:-.02em}
+.ov-nom .nom{font:700 calc(26 * var(--p))/1.1 ui-serif,"New York",Georgia,serif;white-space:nowrap;letter-spacing:-.01em}
+.ov-date{right:calc(54 * var(--p));top:calc(82 * var(--p));min-width:calc(255 * var(--p));height:calc(23 * var(--p));font:calc(12.5 * var(--p))/calc(23 * var(--p)) ui-monospace,Menlo,monospace;color:#555;text-align:right;white-space:nowrap}
+.ov-signe{left:calc(437 * var(--p));top:calc(925 * var(--p));min-width:calc(230 * var(--p));height:calc(26 * var(--p));padding-left:calc(5 * var(--p));font:700 calc(14 * var(--p))/calc(26 * var(--p)) ui-monospace,Menlo,monospace;color:#111;white-space:nowrap}
+.essai .ent{display:block;margin-bottom:8px;font-size:15px}
+.essai .ent b{color:var(--texte)}
+#entreprise{display:block;width:100%;box-sizing:border-box;font:600 17px -apple-system,system-ui,sans-serif;color:var(--texte);background:var(--fond);border:1px solid var(--trait);border-radius:var(--r1);padding:12px 14px;min-height:48px}
+#entreprise:focus{outline:2px solid var(--vert);outline-offset:1px;border-color:transparent}
+#entreprise::placeholder{color:var(--pale);font-weight:400}
+.essai .local{margin:8px 0 18px;font-size:13px;color:var(--pale)}
+.imprime{margin-left:8px}
+@media (max-width:900px){.imprime{margin:10px 0 0}}
+@media print{
+  html.impression body *{visibility:hidden!important}
+  html.impression .feuille,html.impression .feuille *{visibility:visible!important}
+  html.impression .feuille{position:fixed;left:0;top:0;width:100%;transform:none!important;box-shadow:none;border-radius:0}
+  html.impression .ov{animation:none}
+  html.impression .barre{display:none}
+  @page{margin:0}
+}
+button.btn{font:inherit;font-weight:700;cursor:pointer}
+.imprime[hidden]{display:none}
+.feuille{scroll-margin-top:88px}

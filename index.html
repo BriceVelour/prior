@@ -3,55 +3,267 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prior · Vehicle check-in for detailers</title>
-<meta name="titre-en" content="Prior · Vehicle check-in for detailers"><meta name="titre-fr" content="Prior · Réception de véhicule pour esthéticiens auto">
-<meta name="description" content="Prior: vehicle check-in for detailers. Photos, existing damage, signature, PDF. / Prior : réception de véhicule pour esthéticiens auto.">
+<title>Prior · Vehicle check-in app for detailers</title>
+<meta name="titre-en" content="Prior · Vehicle check-in app for detailers"><meta name="titre-fr" content="Prior · Appli de réception de véhicule pour esthéticiens auto">
+<meta name="description" content="Prove the car’s condition before you touch it. 8 guided photos, existing damage marked, the customer’s signature and a PDF report. No account. / Prouvez l’état de l’auto avant d’y toucher : photos, dommages déjà là, signature, rapport PDF.">
 <meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="canonical" href="https://bricevelour.github.io/prior/">
+<link rel="alternate" hreflang="en" href="https://bricevelour.github.io/prior/?lang=en"><link rel="alternate" hreflang="fr" href="https://bricevelour.github.io/prior/?lang=fr"><link rel="alternate" hreflang="x-default" href="https://bricevelour.github.io/prior/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Prior">
+<meta property="og:title" content="Prior · That scratch wasn’t you.">
+<meta property="og:description" content="Vehicle check-in for detailers: photos, existing damage, signature, PDF. No account.">
+<meta property="og:image" content="https://bricevelour.github.io/prior/media/partage.jpg"><meta property="og:url" content="https://bricevelour.github.io/prior/">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Au lancement : <meta name="apple-itunes-app" content="app-id=NUMÉRO_DE_L_APPLI"> et le badge officiel d'Apple à la place des cases « Bientôt ». -->
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="fr" href="?lang=fr">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="media/tour/3.jpg">
+<link rel="stylesheet" href="accueil.css">
 <script src="langue.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Prior","operatingSystem":"iOS","applicationCategory":"BusinessApplication","description":"Vehicle check-in app for auto detailers: 8 guided photos, existing damage marked, customer signature and a PDF condition report. No account.","inLanguage":["en","fr"],"url":"https://bricevelour.github.io/prior/","image":"https://bricevelour.github.io/prior/media/partage.jpg"}</script>
 </head>
 <body>
+<header class="barre"><div class="w">
+  <a class="marque" href="./"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22.37" fill="#121417"/><path fill="#F3F2F0" fill-rule="evenodd" d="M26.4 81.4V17.8H50A21.68 21.68 0 0 1 50 61.1H40.4V81.4ZM40.4 31.8H50A7.62 7.62 0 0 1 50 47.1H40.4Z"/><circle cx="66.6" cy="74.4" r="7.42" fill="#00D494"/></svg>Prior</a>
+  <nav>
+    <a class="cache" href="#comment"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></a>
+    <a class="cache" href="#rapport"><span lang="en">The report</span><span lang="fr">Le rapport</span></a>
+    <a class="cache" href="#prix"><span lang="en">Pricing</span><span lang="fr">Prix</span></a>
+    <a class="cache" href="guides/"><span lang="en">Guides</span><span lang="fr">Guides</span></a>
+    <span class="langue" role="group" aria-label="Language / Langue"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="fr" aria-pressed="false">FR</button></span>
+    <a class="btn petit" href="#prix"><span lang="en">Free trial</span><span lang="fr">Essai gratuit</span></a>
+  </nav>
+</div></header>
+
 <main>
-  <header class="barre">
-    <a class="marque" href=""><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22.37" fill="#121417"/><path fill="#F3F2F0" fill-rule="evenodd" d="M26.4 81.4V17.8H50A21.68 21.68 0 0 1 50 61.1H40.4V81.4ZM40.4 31.8H50A7.62 7.62 0 0 1 50 47.1H40.4Z"/><circle cx="66.6" cy="74.4" r="7.42" fill="#00D494"/></svg>Prior</a>
-    <nav><a href="support/"><span lang="en">Help</span><span lang="fr">Aide</span></a><a href="privacy/"><span lang="en">Privacy</span><span lang="fr">Confidentialité</span></a>
-      <span class="langue" role="group" aria-label="Language / Langue"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="fr" aria-pressed="false">FR</button></span>
-    </nav>
-  </header>
-  <img class="icone" src="apple-touch-icon.png" alt="" width="96" height="96">
-  <div lang="en">
-    <h1>Prove the car’s condition before you touch it.</h1>
-    <p class="chapeau">Prior is the vehicle check-in app for detailers. Photos, existing damage, the customer’s signature and a PDF report, in one walk around the car.</p>
-    <div class="etapes">
-      <div class="carte"><span class="num">01</span><b>Walk around the car</b><span>8 photos, guided angle by angle.</span></div>
-      <div class="carte"><span class="num">02</span><b>Mark what’s already there</b><span>Scratch, dent, chip: numbered and dated.</span></div>
-      <div class="carte"><span class="num">03</span><b>Get it signed</b><span>The PDF goes out by text or email.</span></div>
+<div class="w">
+  <div class="heros">
+    <div>
+      <div class="kick"><span lang="en">For auto detailers · iPhone</span><span lang="fr">Pour les esthéticiens auto · iPhone</span></div>
+      <h1 lang="en">That scratch <em>wasn’t you.</em></h1>
+      <h1 lang="fr">Cette rayure, ce n’est <em>pas vous.</em></h1>
+      <p class="chapeau" lang="en">Prove the car’s condition before you touch it. 8 guided photos, the marks already there, the customer’s signature and a PDF report, in one walk around the car.</p>
+      <p class="chapeau" lang="fr">Prouvez l’état de l’auto avant d’y toucher. 8 photos guidées, les marques déjà là, la signature du client et un rapport PDF, en un seul tour de l’auto.</p>
+      <div class="actions">
+        <a class="btn" href="#rapport"><span lang="en">See a sample report</span><span lang="fr">Voir un exemple de rapport</span></a>
+        <span class="bientot"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><span><span lang="en">Coming soon</span><span lang="fr">Bientôt</span><b><span lang="en">on the App Store</span><span lang="fr">sur l’App Store</span></b></span></span>
+      </div>
+      <p class="sous-cta" lang="en"><b>7-day free trial</b>, then $119.99 a year. No account to create.</p>
+      <p class="sous-cta" lang="fr"><b>Essai gratuit de 7 jours</b>, puis 119,99 $ par an. Aucun compte à créer.</p>
     </div>
-    <h2>Your work stays yours</h2>
-    <p>No account, no server. Reports stay on your iPhone, and in your own iCloud only if you turn it on.</p>
-    <p class="bientot">Coming soon to the App Store · iPhone</p>
-  </div>
-  <div lang="fr">
-    <h1>Prouvez l’état de l’auto avant d’y toucher.</h1>
-    <p class="chapeau">Prior est l’appli de réception de véhicule pour les esthéticiens auto. Photos, dégâts déjà là, signature du client et rapport PDF, en un seul tour de l’auto.</p>
-    <div class="etapes">
-      <div class="carte"><span class="num">01</span><b>Faites le tour de l’auto</b><span>8 photos, guidées angle par angle.</span></div>
-      <div class="carte"><span class="num">02</span><b>Marquez ce qui est déjà là</b><span>Rayure, bosse, éclat : numérotés et datés.</span></div>
-      <div class="carte"><span class="num">03</span><b>Faites signer</b><span>Le PDF part par texto ou courriel.</span></div>
+
+    <div class="tour" aria-label="Walk around the car / Faites le tour de l’auto">
+      <div class="cadre" tabindex="0">
+        <img src="media/tour/1.jpg" alt="" draggable="false"><img src="media/tour/2.jpg" alt="" draggable="false"><img src="media/tour/3.jpg" alt="SUV, right side, a scratch marked on the front door" draggable="false" class="on"><img src="media/tour/4.jpg" alt="" draggable="false"><img src="media/tour/5.jpg" alt="" draggable="false"><img src="media/tour/6.jpg" alt="" draggable="false"><img src="media/tour/7.jpg" alt="" draggable="false"><img src="media/tour/8.jpg" alt="" draggable="false">
+        <div class="haut"><span class="puce"><i></i><span class="compte">3/8</span></span><span class="puce">PRIOR</span></div>
+        <span class="marque-pin" data-angle="2" data-c="#D08A00" data-fr="1 · Rayure" data-en="1 · Scratch" data-h="09:44" style="left:51.3%;top:48.8%"><b style="background:#D08A00">1</b></span>
+        <span class="marque-pin" data-angle="6" data-c="#E0245E" data-fr="2 · Bosse" data-en="2 · Dent" data-h="09:45" style="left:57.6%;top:49.7%"><b style="background:#E0245E">2</b></span>
+        <span class="marque-pin" data-angle="1" data-c="#9A7B2F" data-fr="3 · Éclat" data-en="3 · Chip" data-h="09:44" style="left:71%;top:49.7%"><b style="background:#9A7B2F">3</b></span>
+        <span class="marque-pin" data-angle="7" data-c="#7B4FD6" data-fr="4 · Jante" data-en="4 · Wheel" data-h="09:45" style="left:43.4%;top:54.8%"><b style="background:#7B4FD6">4</b></span>
+        <div class="etiquette"><span class="rond"></span><div><b class="quoi"></b><br><span class="ou"></span></div><span class="h"></span></div>
+      </div>
+      <div class="anneau"><button aria-label="1"></button><button class="marquee" aria-label="2"></button><button class="marquee" aria-label="3"></button><button aria-label="4"></button><button aria-label="5"></button><button aria-label="6"></button><button class="marquee" aria-label="7"></button><button class="marquee" aria-label="8"></button></div>
+      <p class="indice"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v2m0-1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L3.5 14a2 2 0 0 1 3.4-2L8 13.5"/></svg><span lang="en">Drag to walk around the car</span><span lang="fr">Glissez pour faire le tour de l’auto</span></p>
     </div>
-    <h2>Votre travail reste à vous</h2>
-    <p>Ni compte, ni serveur. Les rapports restent sur votre iPhone, et dans votre propre iCloud seulement si vous l’allumez.</p>
-    <p class="bientot">Bientôt sur l’App Store · iPhone</p>
   </div>
-  <footer>
-    <span>© 2026 Prior</span>
+
+  <div class="faits vient">
+    <div class="fait"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg><div><b lang="en">No account</b><b lang="fr">Aucun compte</b><span lang="en">Open it and start.</span><span lang="fr">Ouvrez, faites le tour.</span></div></div>
+    <div class="fait"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><div><b lang="en">It stays on your iPhone</b><b lang="fr">Tout reste sur votre iPhone</b><span lang="en">We have no server.</span><span lang="fr">Nous n’avons pas de serveur.</span></div></div>
+    <div class="fait"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div><b lang="en">English and French</b><b lang="fr">Français et anglais</b><span lang="en">The app and the report.</span><span lang="fr">L’appli et le rapport.</span></div></div>
+  </div>
+</div>
+
+<section class="bord probleme"><div class="w">
+  <p class="citation serif vient" lang="en">“That scratch wasn’t there when I dropped it off.”</p>
+  <p class="citation serif vient" lang="fr">« Cette rayure n’était pas là quand je vous l’ai laissée. »</p>
+  <p class="lead vient" lang="en">Without proof, it’s your word against theirs. And you pay for a repair you didn’t cause.</p>
+  <p class="lead vient" lang="fr">Sans preuve, c’est votre parole contre la sienne. Et vous payez une réparation que vous n’avez pas causée.</p>
+  <div class="trois vient">
+    <div><span class="n">PHOTO</span><b lang="en">Every angle, timed</b><b lang="fr">Chaque angle, avec l’heure</b><span lang="en">Taken before the first wipe.</span><span lang="fr">Prise avant le premier coup de chiffon.</span></div>
+    <div><span class="n">SIGNATURE</span><b lang="en">The customer agrees</b><b lang="fr">Le client est d’accord</b><span lang="en">On the marks, before the work.</span><span lang="fr">Sur les marques, avant le travail.</span></div>
+    <div><span class="n">PDF</span><b lang="en">They keep a copy</b><b lang="fr">Il garde une copie</b><span lang="en">By text or email, in a minute.</span><span lang="fr">Par texto ou courriel, sur-le-champ.</span></div>
+  </div>
+</div></section>
+
+<section class="bord" id="comment"><div class="w">
+  <h2 class="vient" lang="en">One walk around. <em>One signed proof.</em></h2>
+  <h2 class="vient" lang="fr">Un tour de l’auto. <em>Une preuve signée.</em></h2>
+  <div class="histoire">
+    <div class="scene" aria-hidden="true"><div class="tel"><div class="ecran">
+      <img data-e="1" class="on" src="media/ecrans/1-tour-en.jpg" alt="" lang="en"><img data-e="1" class="on" src="media/ecrans/1-tour-fr.jpg" alt="" lang="fr">
+      <img data-e="2" src="media/ecrans/2-signature-en.jpg" alt="" lang="en"><img data-e="2" src="media/ecrans/2-signature-fr.jpg" alt="" lang="fr">
+      <img data-e="3" src="media/ecrans/3-pdf-en.jpg" alt="" lang="en"><img data-e="3" src="media/ecrans/3-pdf-fr.jpg" alt="" lang="fr">
+      <img data-e="4" src="media/ecrans/4-envoi-en.jpg" alt="" lang="en"><img data-e="4" src="media/ecrans/4-envoi-fr.jpg" alt="" lang="fr">
+      <img data-e="5" src="media/ecrans/5-dossier-en.jpg" alt="" lang="en"><img data-e="5" src="media/ecrans/5-dossier-fr.jpg" alt="" lang="fr">
+    </div></div></div>
+    <div class="etapes">
+      <div class="etape on" data-e="1"><span class="n">01 · <span lang="en">WALK AROUND</span><span lang="fr">LE TOUR</span></span>
+        <h3 lang="en">8 guided photos, angle by angle</h3><h3 lang="fr">8 photos guidées, angle par angle</h3>
+        <p lang="en">Prior tells you where to stand. Tap the photo to mark a scratch, a dent, a chip or a wheel. Each mark is numbered and timed.</p>
+        <p lang="fr">Prior vous dit où vous placer. Touchez la photo pour marquer une rayure, une bosse, un éclat ou une jante. Chaque marque est numérotée, avec l’heure.</p>
+        <img class="mini" src="media/ecrans/1-tour-en.jpg" alt="" lang="en"><img class="mini" src="media/ecrans/1-tour-fr.jpg" alt="" lang="fr"></div>
+      <div class="etape" data-e="2"><span class="n">02 · SIGNATURE</span>
+        <h3 lang="en">The customer signs, at the car</h3><h3 lang="fr">Le client signe, devant l’auto</h3>
+        <p lang="en">Hand them your iPhone. They see the marks you found together, then sign with a finger. Before you start.</p>
+        <p lang="fr">Tendez-lui votre iPhone. Il voit les marques notées ensemble, puis signe du doigt. Avant que vous commenciez.</p>
+        <img class="mini" src="media/ecrans/2-signature-en.jpg" alt="" lang="en"><img class="mini" src="media/ecrans/2-signature-fr.jpg" alt="" lang="fr"></div>
+      <div class="etape" data-e="3"><span class="n">03 · <span lang="en">THE REPORT</span><span lang="fr">LE RAPPORT</span></span>
+        <h3 lang="en">A clean PDF with your logo</h3><h3 lang="fr">Un PDF net, avec votre logo</h3>
+        <p lang="en">The car diagram, every mark with its photo and time, the signature, and all 8 angles on page 2.</p>
+        <p lang="fr">Le schéma de l’auto, chaque marque avec sa photo et l’heure, la signature, et les 8 angles en page 2.</p>
+        <img class="mini" src="media/ecrans/3-pdf-en.jpg" alt="" lang="en"><img class="mini" src="media/ecrans/3-pdf-fr.jpg" alt="" lang="fr"></div>
+      <div class="etape" data-e="4"><span class="n">04 · <span lang="en">SEND</span><span lang="fr">L’ENVOI</span></span>
+        <h3 lang="en">Sent by text or email</h3><h3 lang="fr">Envoyé par texto ou courriel</h3>
+        <p lang="en">Your customer leaves with a copy. If a question comes up later, you both have the same proof.</p>
+        <p lang="fr">Votre client repart avec sa copie. Si une question revient plus tard, vous avez tous les deux la même preuve.</p>
+        <img class="mini" src="media/ecrans/4-envoi-en.jpg" alt="" lang="en"><img class="mini" src="media/ecrans/4-envoi-fr.jpg" alt="" lang="fr"></div>
+      <div class="etape" data-e="5"><span class="n">05 · <span lang="en">ON RECORD</span><span lang="fr">AU DOSSIER</span></span>
+        <h3 lang="en">Every car, on record</h3><h3 lang="fr">Chaque auto, au dossier</h3>
+        <p lang="en">Find any report by customer or plate in seconds. On your iPhone, and in your own iCloud if you turn it on.</p>
+        <p lang="fr">Retrouvez un rapport par client ou par plaque en quelques secondes. Sur votre iPhone, et dans votre propre iCloud si vous l’allumez.</p>
+        <img class="mini" src="media/ecrans/5-dossier-en.jpg" alt="" lang="en"><img class="mini" src="media/ecrans/5-dossier-fr.jpg" alt="" lang="fr"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="bord" id="rapport"><div class="w">
+  <div class="rapport">
+    <div class="feuille vient">
+      <img src="media/rapport/rapport-en.jpg" alt="Sample Prior report, page 1" lang="en"><img src="media/rapport/rapport-fr.jpg" alt="Exemple de rapport Prior, page 1" lang="fr">
+      <span class="cache"></span><canvas lang="en"></canvas><canvas lang="fr"></canvas>
+    </div>
+    <div class="vient">
+      <h2 lang="en">The report your <em>customer signs</em></h2><h2 lang="fr">Le rapport que votre <em>client signe</em></h2>
+      <ul class="coche" lang="en"><li>Your business name and logo on top</li><li>The car diagram, every mark numbered</li><li>The photo and time of each mark</li><li>The customer’s signature and the date</li></ul>
+      <ul class="coche" lang="fr"><li>Votre nom d’entreprise et votre logo en haut</li><li>Le schéma de l’auto, chaque marque numérotée</li><li>La photo et l’heure de chaque marque</li><li>La signature du client et la date</li></ul>
+      <div class="essai">
+        <div class="t"><b lang="en">Try it: sign here</b><b lang="fr">Essayez : signez ici</b><button type="button" class="lien efface"><span lang="en">Clear</span><span lang="fr">Effacer</span></button></div>
+        <div class="pad-ligne"><canvas class="pad" aria-label="Signature"></canvas></div>
+      </div>
+      <a class="btn" href="media/rapport/exemple-rapport-en.pdf" target="_blank" rel="noopener" lang="en">Open the sample PDF</a>
+      <a class="btn" href="media/rapport/exemple-rapport-fr.pdf" target="_blank" rel="noopener" lang="fr">Ouvrir l’exemple en PDF</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="bord"><div class="w">
+  <h2 class="vient" lang="en">One avoided claim <em>pays for the year.</em></h2>
+  <h2 class="vient" lang="fr">Une seule réclamation évitée <em>paie l’année.</em></h2>
+  <p class="lead vient" lang="en">Move the slider to what one disputed repair would cost you.</p>
+  <p class="lead vient" lang="fr">Glissez jusqu’au coût d’une seule réparation contestée.</p>
+  <div class="calcul vient">
+    <div class="carte">
+      <label for="cout"><span lang="en">A repair the customer blames on you</span><span lang="fr">Une réparation que le client vous reproche</span></label>
+      <div class="val cout-val">$500</div>
+      <input type="range" id="cout" min="150" max="3000" step="50" value="500">
+      <div class="bornes"><span>150</span><span>3 000</span></div>
+    </div>
+    <div class="carte resultat">
+      <div class="gros fois">4.2 ×</div>
+      <p lang="en">That’s how many times one avoided claim covers a year of Prior ($119.99).</p>
+      <p lang="fr">C’est le nombre de fois qu’une seule réclamation évitée paie une année de Prior (119,99 $).</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="bord"><div class="w">
+  <h2 class="vient" lang="en">Proof, <em>not paperwork.</em></h2><h2 class="vient" lang="fr">La preuve, <em>pas la gestion.</em></h2>
+  <p class="lead vient" lang="en">Shop software does everything: calendar, invoices, customers. Prior does one thing, and does it fast.</p>
+  <p class="lead vient" lang="fr">Les logiciels de gestion font tout : agenda, factures, clients. Prior fait une seule chose, et la fait vite.</p>
+  <div class="tableau vient">
+    <table lang="en"><thead><tr><th></th><th class="p">Prior</th><th>Shop software</th></tr></thead><tbody>
+      <tr><td>Price per year</td><td class="p">$119.99</td><td>About $215 to $999 and up</td></tr>
+      <tr><td>Account</td><td class="p">None</td><td>Required</td></tr>
+      <tr><td>Your photos</td><td class="p">On your iPhone</td><td>On their servers</td></tr>
+      <tr><td>In French</td><td class="p">Yes</td><td>Rarely</td></tr>
+      <tr><td>Ready to use</td><td class="p">Right away</td><td>After sign-up and setup</td></tr>
+    </tbody></table>
+    <table lang="fr"><thead><tr><th></th><th class="p">Prior</th><th>Logiciels de gestion</th></tr></thead><tbody>
+      <tr><td>Prix par an</td><td class="p">119,99 $</td><td>Environ 215 à 999 $ et plus</td></tr>
+      <tr><td>Compte à créer</td><td class="p">Aucun</td><td>Obligatoire</td></tr>
+      <tr><td>Vos photos</td><td class="p">Sur votre iPhone</td><td>Sur leurs serveurs</td></tr>
+      <tr><td>En français</td><td class="p">Oui</td><td>Rarement</td></tr>
+      <tr><td>Prêt à servir</td><td class="p">Tout de suite</td><td>Après inscription et configuration</td></tr>
+    </tbody></table>
+  </div>
+</div></section>
+
+<section class="bord" id="prix"><div class="w">
+  <h2 class="vient" lang="en">Simple <em>pricing.</em></h2><h2 class="vient" lang="fr">Un prix <em>simple.</em></h2>
+  <p class="lead vient" lang="en">7 days free to try. Cancel anytime in Settings.</p>
+  <p class="lead vient" lang="fr">7 jours gratuits pour essayer. Annulez quand vous voulez, dans Réglages.</p>
+  <div class="prix vient">
+    <div class="forfait reco"><span class="eti"><span lang="en">Best value</span><span lang="fr">Le meilleur prix</span></span>
+      <div class="m"><span lang="en">Yearly</span><span lang="fr">Annuel</span></div>
+      <div class="v" lang="en">$119.99 <small>/ year</small></div><div class="v" lang="fr">119,99 $ <small>/ an</small></div>
+      <div class="d" lang="en">About $10 a month · 33% less than monthly</div><div class="d" lang="fr">Environ 10 $ par mois · 33 % de moins que le mensuel</div>
+      <ul lang="en"><li>7-day free trial</li><li>Unlimited reports</li><li>Your logo on every PDF</li></ul>
+      <ul lang="fr"><li>Essai gratuit de 7 jours</li><li>Rapports illimités</li><li>Votre logo sur chaque PDF</li></ul>
+    </div>
+    <div class="forfait">
+      <div class="m"><span lang="en">Monthly</span><span lang="fr">Mensuel</span></div>
+      <div class="v" lang="en">$14.99 <small>/ month</small></div><div class="v" lang="fr">14,99 $ <small>/ mois</small></div>
+      <div class="d" lang="en">No commitment</div><div class="d" lang="fr">Sans engagement</div>
+      <ul lang="en"><li>7-day free trial</li><li>Unlimited reports</li><li>Cancel anytime</li></ul>
+      <ul lang="fr"><li>Essai gratuit de 7 jours</li><li>Rapports illimités</li><li>Annulez quand vous voulez</li></ul>
+    </div>
+  </div>
+  <p class="fin" lang="en">7-day free trial for a first subscription. The exact price shows in your currency in the App Store before you confirm. Payment is charged to your Apple Account. Renews automatically unless cancelled at least 24 hours before the end of the period.</p>
+  <p class="fin" lang="fr">Essai gratuit de 7 jours pour un premier abonnement. Le prix exact s’affiche dans votre devise dans l’App Store avant que vous confirmiez. Le paiement est porté à votre compte Apple. Renouvellement automatique, sauf annulation au moins 24 heures avant la fin de la période.</p>
+</div></section>
+
+<section class="bord" id="faq"><div class="w">
+  <h2 class="vient" lang="en">Questions</h2><h2 class="vient" lang="fr">Questions</h2>
+  <div class="faq vient" lang="en">
+    <details><summary>Do I need an account?</summary><p>No. Open Prior and walk around the car. No email, no password.</p></details>
+    <details><summary>Where do my photos go?</summary><p>They stay on your iPhone, and in your own iCloud only if you turn it on. We have no server and never see your reports.</p></details>
+    <details><summary>Does my customer need the app?</summary><p>No. They sign on your iPhone and get the PDF by text or email.</p></details>
+    <details><summary>Can I put my logo on the report?</summary><p>Yes. Add your business name, phone number and logo once in Settings. They appear on every PDF.</p></details>
+    <details><summary>Does it work on Android?</summary><p>Not for now: Prior is made for iPhone.</p></details>
+    <details><summary>How do I cancel?</summary><p>In iPhone Settings, tap your name, then Subscriptions. Apple handles the payment.</p></details>
+  </div>
+  <div class="faq vient" lang="fr">
+    <details><summary>Faut-il créer un compte ?</summary><p>Non. Vous ouvrez Prior et vous faites le tour. Aucun courriel, aucun mot de passe.</p></details>
+    <details><summary>Où vont mes photos ?</summary><p>Elles restent sur votre iPhone, et dans votre propre iCloud seulement si vous l’allumez. Nous n’avons pas de serveur et ne voyons jamais vos rapports.</p></details>
+    <details><summary>Mon client doit-il installer l’appli ?</summary><p>Non. Il signe sur votre iPhone et reçoit le PDF par texto ou courriel.</p></details>
+    <details><summary>Puis-je mettre mon logo sur le rapport ?</summary><p>Oui. Ajoutez une fois votre nom d’entreprise, votre téléphone et votre logo dans Réglages. Ils paraissent sur chaque PDF.</p></details>
+    <details><summary>Est-ce que ça marche sur Android ?</summary><p>Pas pour l’instant : Prior est fait pour l’iPhone.</p></details>
+    <details><summary>Comment annuler ?</summary><p>Dans Réglages de l’iPhone, touchez votre nom, puis Abonnements. C’est Apple qui gère le paiement.</p></details>
+  </div>
+</div></section>
+
+<section class="bord"><div class="w">
+  <h2 class="vient" lang="en">Guides for <em>detailers</em></h2><h2 class="vient" lang="fr">Guides pour <em>esthéticiens auto</em></h2>
+  <div class="guides vient" lang="en">
+    <a class="guide" href="guides/vehicle-inspection-form/"><span class="n">GUIDE</span><b>Vehicle inspection form for detailers</b><span>What to check, what to photograph, what to get signed.</span></a>
+    <a class="guide" href="guides/document-pre-existing-damage/"><span class="n">GUIDE</span><b>How to document pre-existing damage before detailing</b><span>Seven habits that settle disputes before they start.</span></a>
+  </div>
+  <div class="guides vient" lang="fr">
+    <a class="guide" href="guides/formulaire-inspection-vehicule/"><span class="n">GUIDE</span><b>Formulaire d’inspection de véhicule pour esthéticien auto</b><span>Quoi vérifier, quoi photographier, quoi faire signer.</span></a>
+    <a class="guide" href="guides/client-accuse-rayure/"><span class="n">GUIDE</span><b>Un client dit que vous avez rayé son auto : quoi faire</b><span>Garder son calme, montrer la preuve, régler vite.</span></a>
+  </div>
+</div></section>
+
+<div class="appel bord"><div class="w">
+  <h2 lang="en">The next scratch <em>won’t be yours.</em></h2><h2 lang="fr">La prochaine rayure <em>ne sera pas la vôtre.</em></h2>
+  <p class="lead" lang="en">7 days free. No account.</p><p class="lead" lang="fr">7 jours gratuits. Aucun compte.</p>
+  <div class="actions">
+    <span class="bientot"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><span><span lang="en">Coming soon</span><span lang="fr">Bientôt</span><b><span lang="en">on the App Store</span><span lang="fr">sur l’App Store</span></b></span></span>
+    <a class="btn creux" href="#rapport"><span lang="en">See a sample report</span><span lang="fr">Voir un exemple de rapport</span></a>
+  </div>
+</div></div>
+</main>
+
+<footer><div class="w">
+  <div class="liens"><span>© 2026 Prior</span>
+    <a href="guides/">Guides</a>
     <a href="support/"><span lang="en">Help</span><span lang="fr">Aide</span></a>
     <a href="privacy/"><span lang="en">Privacy</span><span lang="fr">Confidentialité</span></a>
     <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"><span lang="en">Terms of Use</span><span lang="fr">Conditions d’utilisation</span></a>
-    <a href="mailto:prior.support@icloud.com">prior.support@icloud.com</a>
-  </footer>
-</main>
+    <a href="mailto:prior.support@icloud.com">prior.support@icloud.com</a></div>
+  <p class="credit"><span lang="en">Car in the images: </span><span lang="fr">Auto des images : </span>« Cadillac XT6 Luxury 2023 (free), 3DShowroom, Sketchfab, CC-BY 4.0, modifié (emblèmes retirés) » · <a href="https://sketchfab.com/3d-models/cadillac-xt6-luxury-2023-free-b6a0be0c32e343b4812ec47660142824">Sketchfab</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>. <span lang="en">Names and plates are made up.</span><span lang="fr">Noms et plaques inventés.</span></p>
+</div></footer>
+<script src="site.js"></script>
 </body>
 </html>

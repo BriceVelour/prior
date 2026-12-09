@@ -19,16 +19,19 @@
   if (tour) {
     var cadre = tour.querySelector(".cadre"), imgs = cadre.querySelectorAll("img");
     var pins = cadre.querySelectorAll(".marque-pin"), etiq = cadre.querySelector(".etiquette");
-    var points = tour.querySelectorAll(".anneau button"), compteur = cadre.querySelector(".compte");
+    var points = tour.querySelectorAll(".pellicule button"), compteur = cadre.querySelector(".compte");
+    var orbite = tour.querySelectorAll(".orbite .p"), pris = [1, 1, 1, 1, 1, 1, 1, 1], attente = 0, lance = false, vu = false, pret = false;
     var angles = {
       fr: ["Avant", "Avant droit", "Côté droit", "Arrière droit", "Arrière", "Arrière gauche", "Côté gauche", "Avant gauche"],
       en: ["Front", "Front right", "Right side", "Rear right", "Rear", "Rear left", "Left side", "Front left"]
     };
     var i = 2, auto = null, depart = null, base = 0;
-    function montre(n) {
+    function montre(n, photo) {
       i = (n + 8) % 8;
+      if (photo) { pris[i] = 1; cadre.classList.remove("clic"); void cadre.offsetWidth; cadre.classList.add("clic"); }
       imgs.forEach(function (im, k) { im.classList.toggle("on", k === i); });
-      points.forEach(function (p, k) { p.classList.toggle("on", k === i); });
+      points.forEach(function (p, k) { p.classList.toggle("on", k === i); p.classList.toggle("pris", !!pris[k]); });
+      orbite.forEach(function (p, k) { p.classList.toggle("on", k === i); p.classList.toggle("pris", !!pris[k]); });
       var pin = null;
       pins.forEach(function (p) { var ici = +p.dataset.angle === i; p.classList.toggle("on", ici); if (ici) pin = p; });
       compteur.textContent = (i + 1) + "/8 · " + angles[fr() ? "fr" : "en"][i];
@@ -40,8 +43,17 @@
         etiq.classList.add("on");
       } else etiq.classList.remove("on");
     }
-    function arrete() { if (auto) { clearInterval(auto); auto = null; } }
-    function tourne() { if (!calme && !auto) auto = setInterval(function () { montre(i + 1); }, 1500); }
+    // la séance de photos : les 8 angles se prennent un par un, puis « 8/8, prêt à signer », et ça recommence
+    function arrete() { if (auto) { clearInterval(auto); auto = null; } lance = true; tour.classList.remove("complet"); pris = [1, 1, 1, 1, 1, 1, 1, 1]; }
+    function debut() { pris = [0, 0, 0, 0, 0, 0, 0, 0]; attente = 0; tour.classList.remove("complet"); montre(0, true); }
+    function seance() {
+      if (document.hidden || !vu) return;
+      if (tour.classList.contains("complet")) { if (++attente >= 2) debut(); return; }
+      if (pris.every(Boolean)) { tour.classList.add("complet"); attente = 0; return; }
+      montre(i + 1, true);
+    }
+    function tourne() { if (calme || auto || lance || !vu || !pret) return; lance = true; debut(); auto = setInterval(seance, 1500); }
+    new IntersectionObserver(function (es) { vu = es[0].isIntersecting; tourne(); }, { threshold: 0.45 }).observe(cadre);
     cadre.addEventListener("pointerdown", function (e) { arrete(); depart = e.clientX; base = i; cadre.setPointerCapture(e.pointerId); });
     cadre.addEventListener("pointermove", function (e) {
       if (depart === null) return;
@@ -56,7 +68,7 @@
     points.forEach(function (p, k) { p.addEventListener("click", function () { arrete(); montre(k); }); });
     // les photos se chargent toutes avant de tourner
     var restent = imgs.length;
-    imgs.forEach(function (im) { var x = new Image(); x.onload = x.onerror = function () { if (--restent === 0) tourne(); }; x.src = im.src; });
+    imgs.forEach(function (im) { var x = new Image(); x.onload = x.onerror = function () { if (--restent === 0) { pret = true; tourne(); } }; x.src = im.src; });
     new MutationObserver(function () { montre(i); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-l"] });
     montre(i);
   }
@@ -127,3 +139,39 @@
     calc();
   }
 })();
+
+// Les vrais cas tournent tout seuls (pause au survol, au toucher, au clavier), et la pub joue quand on la voit.
+(function () {
+  var piste = document.querySelector(".piste"); if (!piste) return;
+  var points = [].slice.call(document.querySelectorAll(".points button")), n = points.length, i = 0, pause = false;
+  var calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function pas() { var c = piste.querySelector(".un"); return c ? c.getBoundingClientRect().width + 16 : 1; }
+  function va(k, doux) { i = (k + n) % n; piste.scrollTo({ left: i * pas(), behavior: doux && !calme ? "smooth" : "auto" }); }
+  function marque() { var k = Math.round(piste.scrollLeft / pas()); i = k; points.forEach(function (p, x) { p.classList.toggle("on", x === k); }); }
+  piste.addEventListener("scroll", function () { window.requestAnimationFrame(marque); }, { passive: true });
+  points.forEach(function (p, x) { p.addEventListener("click", function () { pause = true; va(x, true); }); });
+  ["pointerenter", "focusin", "touchstart"].forEach(function (e) { piste.addEventListener(e, function () { pause = true; }, { passive: true }); });
+  piste.addEventListener("pointerleave", function () { pause = false; });
+  piste.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") va(i + 1, true); if (e.key === "ArrowLeft") va(i - 1, true); });
+  var visible = false;
+  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(piste);
+  if (!calme) setInterval(function () { if (visible && !pause && !document.hidden) va(i + 1, true); }, 6500);
+
+  var pub = document.querySelector(".pub"); if (!pub) return;
+  var son = pub.querySelector(".son");
+  function film() { return [].slice.call(pub.querySelectorAll("video")).filter(function (v) { return v.offsetParent !== null; })[0]; }
+  new IntersectionObserver(function (es) {
+    var v = film(); if (!v) return;
+    pub.querySelectorAll("video").forEach(function (x) { if (x !== v) x.pause(); });
+    if (es[0].isIntersecting && !calme) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+  }, { threshold: 0.5 }).observe(pub);
+  son.addEventListener("click", function () {
+    var v = film(); if (!v) return; v.muted = !v.muted; son.setAttribute("aria-pressed", String(!v.muted));
+    if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  });
+  document.querySelectorAll(".langue button").forEach(function (b) { b.addEventListener("click", function () {
+    pub.querySelectorAll("video").forEach(function (x) { x.pause(); x.muted = true; }); son.setAttribute("aria-pressed", "false");
+    setTimeout(function () { var v = film(); if (v && !calme) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }, 60);
+  }); });
+})();
+

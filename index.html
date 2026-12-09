@@ -18,8 +18,8 @@
 <!-- Bannière Safari de Prior (identifiant Apple 6844803716) : elle ne paraît que lorsque l'appli est en vente. Au lancement : le badge officiel d'Apple, lien https://apps.apple.com/app/id6844803716, à la place des cases « Bientôt ». -->
 <meta name="apple-itunes-app" content="app-id=6844803716">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="image" href="media/tour/3.jpg">
-<link rel="stylesheet" href="accueil.css">
+<link rel="preload" as="image" href="media/affiche.jpg">
+<link rel="stylesheet" href="accueil.css?v=20261209f">
 <script src="langue.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Prior","operatingSystem":"iOS","applicationCategory":"BusinessApplication","description":"Vehicle check-in app for auto detailers: 8 guided photos, existing damage marked, customer signature and a PDF condition report. No account.","inLanguage":["en","fr"],"url":"https://priorapp.app/","image":"https://priorapp.app/media/partage.jpg"}</script>
 </head>
@@ -37,33 +37,48 @@
 </div></header>
 
 <main>
+<section class="affiche">
+  <img class="fond" src="media/affiche.jpg" alt="" fetchpriority="high">
+  <span class="repere" aria-hidden="true"><i><span lang="en">1 · Scratch · 09:44</span><span lang="fr">1 · Rayure · 09:44</span></i></span>
+  <div class="w">
+    <div class="kick"><span lang="en">Auto detailers · iPhone</span><span lang="fr">Esthéticiens auto · iPhone</span></div>
+    <h1 lang="en">That scratch <em>wasn’t you.</em></h1>
+    <h1 lang="fr">Cette rayure, ce n’est <em>pas vous.</em></h1>
+    <p class="chapeau" lang="en">Prove the car’s condition before you touch it. 8 guided photos, the marks already there, the customer’s signature and a PDF report, in one walk around the car.</p>
+    <p class="chapeau" lang="fr">Prouvez l’état de l’auto avant d’y toucher. 8 photos guidées, les marques déjà là, la signature du client et un rapport PDF, en un seul tour de l’auto.</p>
+    <div class="actions">
+      <a class="btn" href="#rapport"><span lang="en">See a sample report</span><span lang="fr">Voir un exemple de rapport</span></a>
+      <span class="bientot"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><span><span lang="en">Coming soon</span><span lang="fr">Bientôt</span><b><span lang="en">on the App Store</span><span lang="fr">sur l’App Store</span></b></span></span>
+    </div>
+    <p class="sous-cta" lang="en"><b>7-day free trial</b>, then US$119.99 a year. No account to create.</p>
+    <p class="sous-cta" lang="fr"><b>Essai gratuit de 7 jours</b>, puis 119,99 $ US par an. Aucun compte à créer.</p>
+  </div>
+  <span class="credit-photo"><span lang="en">Illustration photo</span><span lang="fr">Photo d’illustration</span></span>
+</section>
+
 <div class="w">
   <div class="heros">
-    <div>
-      <div class="kick"><span lang="en">For auto detailers · iPhone</span><span lang="fr">Pour les esthéticiens auto · iPhone</span></div>
-      <h1 lang="en">That scratch <em>wasn’t you.</em></h1>
-      <h1 lang="fr">Cette rayure, ce n’est <em>pas vous.</em></h1>
-      <p class="chapeau" lang="en">Prove the car’s condition before you touch it. 8 guided photos, the marks already there, the customer’s signature and a PDF report, in one walk around the car.</p>
-      <p class="chapeau" lang="fr">Prouvez l’état de l’auto avant d’y toucher. 8 photos guidées, les marques déjà là, la signature du client et un rapport PDF, en un seul tour de l’auto.</p>
-      <div class="actions">
-        <a class="btn" href="#rapport"><span lang="en">See a sample report</span><span lang="fr">Voir un exemple de rapport</span></a>
-        <span class="bientot"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><span><span lang="en">Coming soon</span><span lang="fr">Bientôt</span><b><span lang="en">on the App Store</span><span lang="fr">sur l’App Store</span></b></span></span>
-      </div>
-      <p class="sous-cta" lang="en"><b>7-day free trial</b>, then US$119.99 a year. No account to create.</p>
-      <p class="sous-cta" lang="fr"><b>Essai gratuit de 7 jours</b>, puis 119,99 $ US par an. Aucun compte à créer.</p>
+    <div class="vient">
+      <div class="kick"><span lang="en">Try it</span><span lang="fr">Essayez</span></div>
+      <h2 lang="en">Walk around. <em>Every mark, noted.</em></h2>
+      <h2 lang="fr">Faites le tour. <em>Chaque marque, notée.</em></h2>
+      <p class="lead" lang="en">Prior guides you through 8 angles. Touch the screen where a mark is: it lands on the photo and on the diagram, with the time.</p>
+      <p class="lead" lang="fr">Prior vous guide sur 8 angles. Touchez l’écran là où il y a une marque : elle se pose sur la photo et sur le schéma, avec l’heure.</p>
     </div>
 
     <div class="tour" aria-label="Walk around the car / Faites le tour de l’auto">
       <div class="cadre" tabindex="0">
         <img src="media/tour/1.jpg" alt="" draggable="false"><img src="media/tour/2.jpg" alt="" draggable="false"><img src="media/tour/3.jpg" alt="SUV, right side, a scratch marked on the front door" draggable="false" class="on"><img src="media/tour/4.jpg" alt="" draggable="false"><img src="media/tour/5.jpg" alt="" draggable="false"><img src="media/tour/6.jpg" alt="" draggable="false"><img src="media/tour/7.jpg" alt="" draggable="false"><img src="media/tour/8.jpg" alt="" draggable="false">
-        <div class="haut"><span class="puce"><i></i><span class="compte">3/8</span></span><span class="puce">PRIOR</span></div>
-        <span class="marque-pin" data-angle="2" data-c="#D08A00" data-fr="1 · Rayure" data-en="1 · Scratch" data-h="09:44" style="left:51.3%;top:48.8%"><b style="background:#D08A00">1</b></span>
+        <div class="haut"><span class="puce"><i></i><span class="compte">3/8</span></span><svg class="orbite" viewBox="0 0 72 72" aria-hidden="true"><circle class="piste-o" cx="36" cy="36" r="30"/><rect class="auto" x="28" y="19" width="16" height="34" rx="6.5"/><path class="vitre" d="M30.5 27.5h11l-1.2 5.5h-8.6z"/><circle class="p" cx="36" cy="6" r="4"/><circle class="p" cx="57.2" cy="14.8" r="4"/><circle class="p" cx="66" cy="36" r="4"/><circle class="p" cx="57.2" cy="57.2" r="4"/><circle class="p" cx="36" cy="66" r="4"/><circle class="p" cx="14.8" cy="57.2" r="4"/><circle class="p" cx="6" cy="36" r="4"/><circle class="p" cx="14.8" cy="14.8" r="4"/></svg></div>
+        <i class="viseur" aria-hidden="true"></i>
+        <span class="marque-pin" data-angle="2" data-c="#F2A93B" data-fr="1 · Rayure" data-en="1 · Scratch" data-h="09:44" style="left:51.3%;top:48.8%"><b class="ambre" style="background:#F2A93B">1</b></span>
         <span class="marque-pin" data-angle="6" data-c="#E0245E" data-fr="2 · Bosse" data-en="2 · Dent" data-h="09:45" style="left:57.6%;top:49.7%"><b style="background:#E0245E">2</b></span>
         <span class="marque-pin" data-angle="1" data-c="#9A7B2F" data-fr="3 · Éclat" data-en="3 · Chip" data-h="09:44" style="left:71%;top:49.7%"><b style="background:#9A7B2F">3</b></span>
         <span class="marque-pin" data-angle="7" data-c="#7B4FD6" data-fr="4 · Jante" data-en="4 · Wheel" data-h="09:45" style="left:43.4%;top:54.8%"><b style="background:#7B4FD6">4</b></span>
         <div class="etiquette"><span class="rond"></span><div><b class="quoi"></b><br><span class="ou"></span></div><span class="h"></span></div>
+        <div class="bilan" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>8/8</b><span lang="en">4 marks noted · ready to sign</span><span lang="fr">4 marques notées · prêt à signer</span></div>
       </div>
-      <div class="anneau"><button aria-label="1"></button><button class="marquee" aria-label="2"></button><button class="marquee" aria-label="3"></button><button aria-label="4"></button><button aria-label="5"></button><button aria-label="6"></button><button class="marquee" aria-label="7"></button><button class="marquee" aria-label="8"></button></div>
+      <div class="pellicule"><button type="button" aria-label="1"><img src="media/tour/1.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" class="marquee" aria-label="2"><img src="media/tour/2.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" class="marquee" aria-label="3"><img src="media/tour/3.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" aria-label="4"><img src="media/tour/4.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" aria-label="5"><img src="media/tour/5.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" aria-label="6"><img src="media/tour/6.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" class="marquee" aria-label="7"><img src="media/tour/7.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" class="marquee" aria-label="8"><img src="media/tour/8.jpg" alt="" loading="lazy" draggable="false"></button></div>
       <p class="indice"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v2m0-1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L3.5 14a2 2 0 0 1 3.4-2L8 13.5"/></svg><span lang="en">Drag to walk around the car</span><span lang="fr">Glissez pour faire le tour de l’auto</span></p>
     </div>
   </div>
@@ -75,16 +90,51 @@
   </div>
 </div>
 
-<section class="bord probleme"><div class="w">
-  <p class="citation serif vient" lang="en">“That scratch wasn’t there when I dropped it off.”</p>
-  <p class="citation serif vient" lang="fr">« Cette rayure n’était pas là quand je vous l’ai laissée. »</p>
-  <p class="lead vient" lang="en">Without proof, it’s your word against theirs. And you pay for a repair you didn’t cause.</p>
-  <p class="lead vient" lang="fr">Sans preuve, c’est votre parole contre la sienne. Et vous payez une réparation que vous n’avez pas causée.</p>
-  <div class="trois vient">
-    <div><span class="n">PHOTO</span><b lang="en">Every angle, timed</b><b lang="fr">Chaque angle, avec l’heure</b><span lang="en">Taken before the first wipe.</span><span lang="fr">Prise avant le premier coup de chiffon.</span></div>
-    <div><span class="n">SIGNATURE</span><b lang="en">The customer agrees</b><b lang="fr">Le client est d’accord</b><span lang="en">On the marks, before the work.</span><span lang="fr">Sur les marques, avant le travail.</span></div>
-    <div><span class="n">PDF</span><b lang="en">They keep a copy</b><b lang="fr">Il garde une copie</b><span lang="en">By text or email, in a minute.</span><span lang="fr">Par texto ou courriel, sur-le-champ.</span></div>
+<section class="bord fort probleme"><div class="w">
+  <h2 class="vient" lang="en">Real cases. <em>Not promises.</em></h2>
+  <h2 class="vient" lang="fr">De vrais cas. <em>Pas des promesses.</em></h2>
+  <div class="preuves vient">
+    <figure class="pub">
+      <video lang="en" muted loop playsinline preload="none" poster="media/pub/vrai-cas-1-en.jpg" src="media/pub/vrai-cas-1-en.mp4" aria-label="Real case #1, the video"></video>
+      <video lang="fr" muted loop playsinline preload="none" poster="media/pub/vrai-cas-1-fr-vous.jpg" src="media/pub/vrai-cas-1-fr-vous.mp4" aria-label="Vrai cas no 1, la vidéo"></video>
+      <button type="button" class="son" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="onde" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span lang="en">Sound</span><span lang="fr">Son</span></button>
+    </figure>
+    <div class="tourne" aria-roledescription="carousel">
+      <div class="piste" tabindex="0">
+        <div class="un">
+          <span class="et r"><span lang="en">No photo from before</span><span lang="fr">Sans photo d’avant</span></span>
+          <b class="gros r" lang="en">0 photos</b><b class="gros r" lang="fr">0 photo</b>
+          <p lang="en">$5,000 claimed for chipped paint after a wash. No photo from before, no timestamp on the photos: the claim was dismissed.</p>
+          <p lang="fr">5 000 $ réclamés pour de la peinture écaillée après un lavage. Aucune photo d’avant, aucune date sur les photos : la demande est rejetée.</p>
+          <a class="src" href="https://decisions.civilresolutionbc.ca/crt/crtd/en/521092/1/document.do" target="_blank" rel="noopener"><span lang="en">2022 BCCRT 243 · British Columbia · March 7, 2022</span><span lang="fr">2022 BCCRT 243 · Colombie-Britannique · 7 mars 2022</span></a>
+        </div>
+        <div class="un">
+          <span class="et r"><span lang="en">Nothing documented</span><span lang="fr">Rien de documenté</span></span>
+          <b class="gros r" lang="en">$1,331.70</b><b class="gros r" lang="fr">1 331,70 $</b>
+          <p lang="en">A customer wanted that refund from a detailing business, saying the work was poor. He had taken no photo of the interior or the exterior: every claim was dismissed.</p>
+          <p lang="fr">Un client réclamait ce remboursement à une entreprise d’esthétique auto, en disant le travail mal fait. Il n’avait pris aucune photo de l’intérieur ni de l’extérieur : toutes ses demandes sont rejetées.</p>
+          <a class="src" href="https://decisions.civilresolutionbc.ca/crt/crtd/en/526203/1/document.do" target="_blank" rel="noopener"><span lang="en">2024 BCCRT 491 · British Columbia · May 29, 2024</span><span lang="fr">2024 BCCRT 491 · Colombie-Britannique · 29 mai 2024</span></a>
+        </div>
+        <div class="un">
+          <span class="et v"><span lang="en">The pro’s own video</span><span lang="fr">La vidéo du pro</span></span>
+          <b class="gros v" lang="en">$1,800</b><b class="gros v" lang="fr">1 800 $</b>
+          <p lang="en">A driver claimed that amount after a car wash broke down. The car wash’s video showed his car driving into the arm: the claim was dismissed. Proof protects the pro too.</p>
+          <p lang="fr">Un conducteur réclamait ce montant après la panne d’un lave-auto. La vidéo du lave-auto montrait son auto avancer dans le bras : la demande est rejetée. La preuve protège aussi le pro.</p>
+          <a class="src" href="https://decisions.civilresolutionbc.ca/crt/crtd/en/316684/1/document.do" target="_blank" rel="noopener"><span lang="en">2018 BCCRT 365 · British Columbia · July 26, 2018</span><span lang="fr">2018 BCCRT 365 · Colombie-Britannique · 26 juillet 2018</span></a>
+        </div>
+        <div class="un">
+          <span class="et v"><span lang="en">With photos from before</span><span lang="fr">Avec des photos d’avant</span></span>
+          <b class="gros v" lang="en">$2,032.35</b><b class="gros v" lang="fr">2 032,35 $</b>
+          <p lang="en">A car wash said the bumper was already sticking out before the wash. Photos taken the month before settled that question: the car wash has to pay.</p>
+          <p lang="fr">Un lave-auto disait que le pare-chocs dépassait déjà avant le lavage. Des photos prises le mois d’avant ont réglé cette question : le lave-auto doit payer.</p>
+          <a class="src" href="https://dailyhive.com/vancouver/bc-car-wash-tribunal-damage" target="_blank" rel="noopener"><span lang="en">B.C. Civil Resolution Tribunal · reported by Daily Hive, Sept. 16, 2026</span><span lang="fr">Tribunal de règlement civil de la C.-B. · rapporté par Daily Hive, 16 sept. 2026</span></a>
+        </div>
+      </div>
+      <div class="points" role="group" aria-label="Real cases / Vrais cas"><button type="button" aria-label="1" class="on"></button><button type="button" aria-label="2"></button><button type="button" aria-label="3"></button><button type="button" aria-label="4"></button></div>
+    </div>
   </div>
+  <p class="lead vient" lang="en">Without proof from before, it’s your word against theirs. A dated photo protects the customer and the pro alike.</p>
+  <p class="lead vient" lang="fr">Sans preuve d’avant, c’est votre parole contre la sienne. Une photo datée protège le client comme le pro.</p>
 </div></section>
 
 <section class="bord" id="comment"><div class="w">
@@ -128,7 +178,7 @@
   </div>
 </div></section>
 
-<section class="bord" id="rapport"><div class="w">
+<section class="bord fort" id="rapport"><div class="w">
   <div class="rapport">
     <div class="feuille vient">
       <img src="media/rapport/rapport-en.jpg" alt="Sample Prior report, page 1" lang="en"><img src="media/rapport/rapport-fr.jpg" alt="Exemple de rapport Prior, page 1" lang="fr">
@@ -154,13 +204,13 @@
   <p class="lead vient" lang="en">Move the slider to what one disputed repair would cost you.</p>
   <p class="lead vient" lang="fr">Glissez jusqu’au coût d’une seule réparation contestée.</p>
   <div class="calcul vient">
-    <div class="carte">
+    <div class="entree">
       <label for="cout"><span lang="en">A repair the customer blames on you</span><span lang="fr">Une réparation que le client vous reproche</span></label>
       <div class="val cout-val">US$500</div>
       <input type="range" id="cout" min="150" max="3000" step="50" value="500">
       <div class="bornes"><span>150</span><span>3 000</span></div>
     </div>
-    <div class="carte resultat">
+    <div class="resultat">
       <div class="gros fois">4.2 ×</div>
       <p lang="en">That’s how many times one avoided claim covers a year of Prior (US$119.99).</p>
       <p lang="fr">C’est le nombre de fois qu’une seule réclamation évitée paie une année de Prior (119,99 $ US).</p>
@@ -174,14 +224,12 @@
   <p class="lead vient" lang="fr">Les logiciels de gestion font tout : agenda, factures, clients. Prior fait une seule chose, et la fait vite.</p>
   <div class="tableau vient">
     <table lang="en"><thead><tr><th></th><th class="p">Prior</th><th>Shop software</th></tr></thead><tbody>
-      <tr><td>Price per year</td><td class="p">US$119.99</td><td>About US$215 to US$999 and up</td></tr>
       <tr><td>Account</td><td class="p">None</td><td>Required</td></tr>
       <tr><td>Your photos</td><td class="p">On your iPhone</td><td>On their servers</td></tr>
       <tr><td>In French</td><td class="p">Yes</td><td>Rarely</td></tr>
       <tr><td>Ready to use</td><td class="p">Right away</td><td>After sign-up and setup</td></tr>
     </tbody></table>
     <table lang="fr"><thead><tr><th></th><th class="p">Prior</th><th>Logiciels de gestion</th></tr></thead><tbody>
-      <tr><td>Prix par an</td><td class="p">119,99 $ US</td><td>Environ 215 à 999 $ US et plus</td></tr>
       <tr><td>Compte à créer</td><td class="p">Aucun</td><td>Obligatoire</td></tr>
       <tr><td>Vos photos</td><td class="p">Sur votre iPhone</td><td>Sur leurs serveurs</td></tr>
       <tr><td>En français</td><td class="p">Oui</td><td>Rarement</td></tr>
@@ -191,30 +239,34 @@
 </div></section>
 
 <section class="bord" id="prix"><div class="w">
-  <h2 class="vient" lang="en">Simple <em>pricing.</em></h2><h2 class="vient" lang="fr">Un prix <em>simple.</em></h2>
-  <p class="lead vient" lang="en">7 days free to try. Cancel anytime in Settings.</p>
-  <p class="lead vient" lang="fr">7 jours gratuits pour essayer. Annulez quand vous voulez, dans Réglages.</p>
+  <div class="prix-grille">
+  <div class="vient">
+  <h2 lang="en">Simple <em>pricing.</em></h2><h2 lang="fr">Un prix <em>simple.</em></h2>
+  <p class="lead" lang="en">7 days free to try. Cancel anytime in Settings.</p>
+  <p class="lead" lang="fr">7 jours gratuits pour essayer. Annulez quand vous voulez, dans Réglages.</p>
+  <p class="fin" lang="en">7-day free trial for a first subscription. Prices in US dollars. The exact price shows in your currency in the App Store before you confirm. Payment is charged to your Apple Account. Renews automatically unless cancelled at least 24 hours before the end of the period.</p>
+  <p class="fin" lang="fr">Essai gratuit de 7 jours pour un premier abonnement. Prix en dollars américains. Le prix exact s’affiche dans votre devise dans l’App Store avant que vous confirmiez. Le paiement est porté à votre compte Apple. Renouvellement automatique, sauf annulation au moins 24 heures avant la fin de la période.</p>
+  </div>
   <div class="prix vient">
     <div class="forfait reco"><span class="eti"><span lang="en">Best value</span><span lang="fr">Le meilleur prix</span></span>
       <div class="m"><span lang="en">Yearly</span><span lang="fr">Annuel</span></div>
-      <div class="v" lang="en">US$119.99 <small>/ year</small></div><div class="v" lang="fr">119,99 $ US <small>/ an</small></div>
+      <div class="v" lang="en">US$119.99 <small>per year</small></div><div class="v" lang="fr">119,99 $ US <small>par an</small></div>
       <div class="d" lang="en">About US$10 a month · 33% less than monthly</div><div class="d" lang="fr">Environ 10 $ US par mois · 33 % de moins que le mensuel</div>
       <ul lang="en"><li>7-day free trial</li><li>Unlimited reports</li><li>Your logo on every PDF</li></ul>
       <ul lang="fr"><li>Essai gratuit de 7 jours</li><li>Rapports illimités</li><li>Votre logo sur chaque PDF</li></ul>
     </div>
     <div class="forfait">
       <div class="m"><span lang="en">Monthly</span><span lang="fr">Mensuel</span></div>
-      <div class="v" lang="en">US$14.99 <small>/ month</small></div><div class="v" lang="fr">14,99 $ US <small>/ mois</small></div>
+      <div class="v" lang="en">US$14.99 <small>per month</small></div><div class="v" lang="fr">14,99 $ US <small>par mois</small></div>
       <div class="d" lang="en">No commitment</div><div class="d" lang="fr">Sans engagement</div>
       <ul lang="en"><li>7-day free trial</li><li>Unlimited reports</li><li>Cancel anytime</li></ul>
       <ul lang="fr"><li>Essai gratuit de 7 jours</li><li>Rapports illimités</li><li>Annulez quand vous voulez</li></ul>
     </div>
   </div>
-  <p class="fin" lang="en">7-day free trial for a first subscription. Prices in US dollars. The exact price shows in your currency in the App Store before you confirm. Payment is charged to your Apple Account. Renews automatically unless cancelled at least 24 hours before the end of the period.</p>
-  <p class="fin" lang="fr">Essai gratuit de 7 jours pour un premier abonnement. Prix en dollars américains. Le prix exact s’affiche dans votre devise dans l’App Store avant que vous confirmiez. Le paiement est porté à votre compte Apple. Renouvellement automatique, sauf annulation au moins 24 heures avant la fin de la période.</p>
+  </div>
 </div></section>
 
-<section class="bord" id="faq"><div class="w">
+<section class="bord leger" id="faq"><div class="w">
   <h2 class="vient" lang="en">Questions</h2><h2 class="vient" lang="fr">Questions</h2>
   <div class="faq vient" lang="en">
     <details><summary>Do I need an account?</summary><p>No. Open Prior and walk around the car. No email, no password.</p></details>
@@ -234,24 +286,24 @@
   </div>
 </div></section>
 
-<section class="bord"><div class="w">
+<section class="bord leger"><div class="w">
   <h2 class="vient" lang="en">Guides for <em>detailers</em></h2><h2 class="vient" lang="fr">Guides pour <em>esthéticiens auto</em></h2>
   <div class="guides vient" lang="en">
-    <a class="guide" href="guides/vehicle-inspection-form/"><span class="n">GUIDE</span><b>Vehicle inspection form for detailers</b><span>What to check, what to photograph, what to get signed.</span></a>
-    <a class="guide" href="guides/document-pre-existing-damage/"><span class="n">GUIDE</span><b>How to document pre-existing damage before detailing</b><span>Seven habits that settle disputes before they start.</span></a>
+    <a class="guide" href="guides/vehicle-inspection-form/"><b>Vehicle inspection form for detailers</b><span>What to check, what to photograph, what to get signed.</span></a>
+    <a class="guide" href="guides/document-pre-existing-damage/"><b>How to document pre-existing damage before detailing</b><span>Seven habits that settle disputes before they start.</span></a>
   </div>
   <div class="guides vient" lang="fr">
-    <a class="guide" href="guides/formulaire-inspection-vehicule/"><span class="n">GUIDE</span><b>Formulaire d’inspection de véhicule pour esthéticien auto</b><span>Quoi vérifier, quoi photographier, quoi faire signer.</span></a>
-    <a class="guide" href="guides/client-accuse-rayure/"><span class="n">GUIDE</span><b>Un client dit que vous avez rayé son auto : quoi faire</b><span>Garder son calme, montrer la preuve, régler vite.</span></a>
+    <a class="guide" href="guides/formulaire-inspection-vehicule/"><b>Formulaire d’inspection de véhicule pour esthéticien auto</b><span>Quoi vérifier, quoi photographier, quoi faire signer.</span></a>
+    <a class="guide" href="guides/client-accuse-rayure/"><b>Un client dit que vous avez rayé son auto : quoi faire</b><span>Garder son calme, montrer la preuve, régler vite.</span></a>
   </div>
 </div></section>
 
-<div class="appel bord"><div class="w">
+<div class="appel"><img class="fond" src="media/affiche.jpg" alt="" loading="lazy"><div class="w">
   <h2 lang="en">The next scratch <em>won’t be yours.</em></h2><h2 lang="fr">La prochaine rayure <em>ne sera pas la vôtre.</em></h2>
   <p class="lead" lang="en">7 days free. No account.</p><p class="lead" lang="fr">7 jours gratuits. Aucun compte.</p>
   <div class="actions">
+    <a class="btn" href="#rapport"><span lang="en">See a sample report</span><span lang="fr">Voir un exemple de rapport</span></a>
     <span class="bientot"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><span><span lang="en">Coming soon</span><span lang="fr">Bientôt</span><b><span lang="en">on the App Store</span><span lang="fr">sur l’App Store</span></b></span></span>
-    <a class="btn creux" href="#rapport"><span lang="en">See a sample report</span><span lang="fr">Voir un exemple de rapport</span></a>
   </div>
 </div></div>
 </main>
@@ -265,6 +317,6 @@
     <a href="mailto:prior.support@icloud.com">prior.support@icloud.com</a></div>
   <p class="credit"><span lang="en">Car in the images: </span><span lang="fr">Auto des images : </span>« Cadillac XT6 Luxury 2023 (free), 3DShowroom, Sketchfab, CC-BY 4.0, modifié (emblèmes retirés) » · <a href="https://sketchfab.com/3d-models/cadillac-xt6-luxury-2023-free-b6a0be0c32e343b4812ec47660142824">Sketchfab</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>. <span lang="en">Names and plates are made up.</span><span lang="fr">Noms et plaques inventés.</span></p>
 </div></footer>
-<script src="site.js"></script>
+<script src="site.js?v=20261209f"></script>
 </body>
 </html>

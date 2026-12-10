@@ -198,16 +198,19 @@
   function affichePrix() {
     var f = fr(), p = PRIX[devise], eco = Math.floor((1 - p.an / (p.mois * 12)) * 100), parMois = Math.round(p.an / 12 * 2) / 2;
     document.querySelectorAll("[data-prix]").forEach(function (x) {
-      var k = x.getAttribute("data-prix"), en = x.closest("[lang]") && x.closest("[lang]").getAttribute("lang") === "en", ff = !en;
+      var k = x.getAttribute("data-prix"); if (k === "ici" || k === "autre") return;
+      var en = x.closest("[lang]") && x.closest("[lang]").getAttribute("lang") === "en", ff = !en;
       if (k === "an" || k === "mois") x.textContent = montant(p[k], ff, devise);
       else if (k === "nom") x.textContent = ff ? (devise === "CA" ? "Prix en dollars canadiens." : "Prix en dollars américains.") : (devise === "CA" ? "Prices in Canadian dollars." : "Prices in US dollars.");
       else if (k === "eco") x.textContent = ff ? "Environ " + montant(parMois, true, devise).replace(",5 ", ",50 ") + " par mois · " + eco + " % de moins que le mensuel" : "About " + montant(parMois, false, devise).replace(/\.5$/, ".50") + " a month · " + eco + "% less than monthly";
     });
-    document.querySelectorAll(".devise button").forEach(function (b) { var on = b.getAttribute("data-d") === devise; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    var ici = document.querySelector('[data-prix="ici"]'), autre = document.querySelector('[data-prix="autre"]');
+    if (ici) ici.textContent = f ? (devise === "CA" ? "Prix au Canada." : "Prix aux États-Unis.") : (devise === "CA" ? "Prices for Canada." : "Prices for the United States.");
+    if (autre) autre.textContent = f ? (devise === "CA" ? "Voir en $ US" : "Voir en $ CA") : (devise === "CA" ? "Show in US$" : "Show in CA$");
   }
-  document.querySelectorAll(".devise button").forEach(function (b) {
+  document.querySelectorAll('[data-prix="autre"]').forEach(function (b) {
     b.addEventListener("click", function () {
-      devise = b.getAttribute("data-d");
+      devise = devise === "CA" ? "US" : "CA";
       try { localStorage.setItem("prior.devise", devise); } catch (e) {}
       affichePrix(); if (window.priorCalc) window.priorCalc();
     });

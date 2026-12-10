@@ -374,9 +374,8 @@ button.btn{font:inherit;font-weight:700;cursor:pointer}
 .imprime[hidden]{display:none}
 .feuille{scroll-margin-top:88px}
 
-/* ---- une seule monnaie à la fois : le petit choix Canada / États-Unis ---- */
-.devise{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--trait);border-radius:999px;margin:0 0 22px}
-.devise button{font:600 12px ui-monospace,Menlo,monospace;color:var(--doux);background:none;border:0;border-radius:999px;padding:0 14px;min-height:40px;white-space:nowrap;cursor:pointer;transition:color .2s,background .2s}
-.devise button:hover{color:var(--texte)}
-.devise button.on{background:var(--vert);color:var(--vert-fonce)}
-.devise button:focus-visible{outline:2px solid var(--vert);outline-offset:2px}
+/* ---- une seule monnaie à la fois : le prix du pays, et un petit lien discret pour l'autre ---- */
+.autre-devise{grid-column:2;margin:14px 0 0;font-size:13px;color:var(--pale)}
+.autre-devise .lien{font:inherit;color:var(--doux);background:none;border:0;padding:6px 2px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.autre-devise .lien:hover{color:var(--texte)}
+@media (max-width:900px){.autre-devise{grid-column:1;margin-top:0}}

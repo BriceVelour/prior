@@ -180,9 +180,44 @@
   }
 
   // ---- le calcul : une réclamation évitée, et le curseur qui s'arrête sur les vrais jugements ----
+  // ---- une seule monnaie à la fois : les vrais prix de l'App Store au Canada et aux États-Unis ----
+  var PRIX = { CA: { an: 149.99, mois: 19.99 }, US: { an: 119.99, mois: 14.99 } };
+  var CANADA = /^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Regina|Halifax|Moncton|Glace_Bay|Goose_Bay|St_Johns|Whitehorse|Dawson|Dawson_Creek|Yellowknife|Iqaluit|Rankin_Inlet|Cambridge_Bay|Swift_Current|Fort_Nelson|Creston|Atikokan|Blanc-Sablon|Nipigon|Thunder_Bay|Rainy_River|Resolute|Inuvik)$/;
+  function devineDevise() {
+    try { var d = localStorage.getItem("prior.devise"); if (d === "CA" || d === "US") return d; } catch (e) {}
+    var zone = ""; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    var langs = (navigator.languages || [navigator.language || ""]).join(",");
+    return CANADA.test(zone) || /-CA\b/i.test(langs) ? "CA" : (zone.indexOf("America/") === 0 ? "US" : "CA");
+  }
+  var devise = devineDevise();
+  function montant(v, f, d) {
+    var dec = v % 1 ? 2 : 0;
+    if (f) return v.toLocaleString("fr-CA", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (d === "CA" ? " $ CA" : " $ US");
+    return (d === "CA" ? "CA$" : "US$") + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+  function affichePrix() {
+    var f = fr(), p = PRIX[devise], eco = Math.floor((1 - p.an / (p.mois * 12)) * 100), parMois = Math.round(p.an / 12 * 2) / 2;
+    document.querySelectorAll("[data-prix]").forEach(function (x) {
+      var k = x.getAttribute("data-prix"), en = x.closest("[lang]") && x.closest("[lang]").getAttribute("lang") === "en", ff = !en;
+      if (k === "an" || k === "mois") x.textContent = montant(p[k], ff, devise);
+      else if (k === "nom") x.textContent = ff ? (devise === "CA" ? "Prix en dollars canadiens." : "Prix en dollars américains.") : (devise === "CA" ? "Prices in Canadian dollars." : "Prices in US dollars.");
+      else if (k === "eco") x.textContent = ff ? "Environ " + montant(parMois, true, devise).replace(",5 ", ",50 ") + " par mois · " + eco + " % de moins que le mensuel" : "About " + montant(parMois, false, devise).replace(/\.5$/, ".50") + " a month · " + eco + "% less than monthly";
+    });
+    document.querySelectorAll(".devise button").forEach(function (b) { var on = b.getAttribute("data-d") === devise; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+  }
+  document.querySelectorAll(".devise button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      devise = b.getAttribute("data-d");
+      try { localStorage.setItem("prior.devise", devise); } catch (e) {}
+      affichePrix(); if (window.priorCalc) window.priorCalc();
+    });
+  });
+  new MutationObserver(affichePrix).observe(document.documentElement, { attributes: true, attributeFilter: ["data-l"] });
+  affichePrix();
+
   var curseur = document.querySelector("#cout");
   if (curseur) {
-    var prix = 119.99, TAUX = 0.65; // 1 $ CA compté au plus bas, pour ne rien gonfler
+    var TAUX = 0.65; // 1 $ CA compté au plus bas, pour ne rien gonfler
     var CAS = [
       { v: 1331.70, src: "2024 BCCRT 491", url: "https://decisions.civilresolutionbc.ca/crt/crtd/en/526203/1/document.do",
         fr: "Un client réclamait ce remboursement à une entreprise d’esthétique auto. Aucune photo : toutes ses demandes sont rejetées.",
@@ -199,11 +234,7 @@
     ];
     var min = +curseur.min, max = +curseur.max, crans = document.querySelector(".crans"), rangee = document.querySelector(".vrais-montants");
     var bloc = document.querySelector(".cas-reel"), generaux = document.querySelectorAll(".resultat .general");
-    function argent(v, f, ca) {
-      var d = v % 1 ? 2 : 0;
-      if (f) return v.toLocaleString("fr-CA", { minimumFractionDigits: d, maximumFractionDigits: d }) + (ca ? " $ CA" : " $ US");
-      return (ca ? "CA$" : "US$") + v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
-    }
+    function argent(v, f, ca) { return montant(v, f, ca ? "CA" : "US"); }
     var boutons = CAS.map(function (c, k) {
       var t = document.createElement("i"); t.style.left = ((c.v - min) / (max - min) * 100) + "%"; crans.appendChild(t);
       var b = document.createElement("button"); b.type = "button";
@@ -211,21 +242,23 @@
       rangee.appendChild(b); return b;
     });
     function calc() {
-      var v = +curseur.value, f = fr(), cas = null;
+      var v = +curseur.value, f = fr(), cas = null, prix = PRIX[devise].an, enCA = devise === "CA";
       CAS.forEach(function (c) { if (Math.abs(v - c.v) <= (max - min) * 0.012) cas = c; });
       if (cas && v !== cas.v) { curseur.value = cas.v; v = cas.v; }
       if (!cas) v = Math.round(v / 10) * 10;
-      document.querySelectorAll(".cout-val").forEach(function (x) { x.textContent = argent(v, f, !!cas); });
+      document.querySelectorAll(".cout-val").forEach(function (x) { x.textContent = argent(v, f, enCA || !!cas); });
       boutons.forEach(function (b, k) { b.textContent = argent(CAS[k].v, f, true); b.classList.toggle("on", CAS[k] === cas); b.setAttribute("aria-pressed", String(CAS[k] === cas)); });
       [].forEach.call(crans.children, function (t, k) { t.classList.toggle("on", CAS[k] === cas); });
       var txt;
       if (cas) {
-        var n = Math.floor(cas.v * TAUX / prix);
+        var n = Math.floor((enCA ? cas.v : cas.v * TAUX) / prix);
         txt = f ? "au moins " + n + " ×" : "at least " + n + "×";
         bloc.hidden = false;
         bloc.querySelector(".cas-txt").textContent = f ? cas.fr : cas.en;
         var s = bloc.querySelector(".cas-src"); s.href = cas.url; s.textContent = typeof cas.src === "string" ? cas.src : cas.src[f ? "fr" : "en"];
-        bloc.querySelector(".cas-note").textContent = f ? "Montant en dollars canadiens, compté au plus bas (1 $ CA = 0,65 $ US) pour ne rien gonfler." : "Amount in Canadian dollars, counted low (CA$1 = US$0.65) so nothing is inflated.";
+        bloc.querySelector(".cas-note").textContent = enCA
+          ? (f ? "Montant réel du jugement, en dollars canadiens." : "The real amount of the judgment, in Canadian dollars.")
+          : (f ? "Jugement canadien, converti au plus bas (1 $ CA = 0,65 $ US) pour ne rien gonfler." : "Canadian judgment, converted low (CA$1 = US$0.65) so nothing is inflated.");
       } else {
         var fois = v / prix;
         txt = fois < 1 ? (fois * 100).toFixed(0) + (f ? " %" : "%") : (f ? fois.toFixed(1).replace(".", ",") : fois.toFixed(1)) + " ×";
@@ -234,6 +267,7 @@
       generaux.forEach(function (p) { p.classList.toggle("cache-cas", !!cas); });
       document.querySelectorAll(".fois").forEach(function (x) { x.textContent = txt; x.classList.toggle("cas", !!cas); });
     }
+    window.priorCalc = calc;
     curseur.addEventListener("input", calc);
     new MutationObserver(calc).observe(document.documentElement, { attributes: true, attributeFilter: ["data-l"] });
     calc();

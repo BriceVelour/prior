@@ -19,7 +19,7 @@
 <meta name="apple-itunes-app" content="app-id=6844803716">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="media/affiche.jpg">
-<link rel="stylesheet" href="accueil.css?v=20261209k">
+<link rel="stylesheet" href="accueil.css?v=20261209m">
 <script src="langue.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Prior","operatingSystem":"iOS","applicationCategory":"BusinessApplication","description":"Vehicle check-in app for auto detailers: 8 guided photos, existing damage marked, customer signature and a PDF condition report. No account.","inLanguage":["en","fr"],"url":"https://priorapp.app/","image":"https://priorapp.app/media/partage.jpg"}</script>
 </head>
@@ -50,8 +50,8 @@
       <a class="btn" href="#rapport"><span lang="en">See a sample report</span><span lang="fr">Voir un exemple de rapport</span></a>
       <span class="bientot"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><span><span lang="en">Coming soon</span><span lang="fr">Bientôt</span><b><span lang="en">on the App Store</span><span lang="fr">sur l’App Store</span></b></span></span>
     </div>
-    <p class="sous-cta" lang="en"><b>7-day free trial</b>, then US$119.99 a year. No account to create.</p>
-    <p class="sous-cta" lang="fr"><b>Essai gratuit de 7 jours</b>, puis 119,99 $ US par an. Aucun compte à créer.</p>
+    <p class="sous-cta" lang="en"><b>7-day free trial</b>, then <span data-prix="an">CA$149.99</span> a year. No account to create.</p>
+    <p class="sous-cta" lang="fr"><b>Essai gratuit de 7 jours</b>, puis <span data-prix="an">149,99 $ CA</span> par an. Aucun compte à créer.</p>
   </div>
   <span class="credit-photo"><span lang="en">Illustration photo</span><span lang="fr">Photo d’illustration</span></span>
 </section>
@@ -213,15 +213,15 @@
   <div class="calcul vient">
     <div class="entree">
       <label for="cout"><span lang="en">A repair the customer blames on you</span><span lang="fr">Une réparation que le client vous reproche</span></label>
-      <div class="val cout-val">US$500</div>
+      <div class="val cout-val">500 $ CA</div>
       <div class="piste-cout"><input type="range" id="cout" min="150" max="5000" step="any" value="500"><div class="crans" aria-hidden="true"></div></div>
       <div class="bornes"><span>150</span><span>5 000</span></div>
       <div class="vrais-montants" role="group" aria-label="Real judgments / Vrais jugements"><span class="t"><span lang="en">Real judgments</span><span lang="fr">Vrais jugements</span></span></div>
     </div>
     <div class="resultat">
       <div class="gros fois">4.2 ×</div>
-      <p class="general" lang="en">That’s how many times one avoided claim covers a year of Prior (US$119.99).</p>
-      <p class="general" lang="fr">C’est le nombre de fois qu’une seule réclamation évitée paie une année de Prior (119,99 $ US).</p>
+      <p class="general" lang="en">That’s how many times one avoided claim covers a year of Prior (<span data-prix="an">CA$149.99</span>).</p>
+      <p class="general" lang="fr">C’est le nombre de fois qu’une seule réclamation évitée paie une année de Prior (<span data-prix="an">149,99 $ CA</span>).</p>
       <div class="cas-reel" hidden><p class="cas-txt"></p><a class="src cas-src" target="_blank" rel="noopener"></a><p class="cas-note"></p></div>
     </div>
   </div>
@@ -253,20 +253,21 @@
   <h2 lang="en">Simple <em>pricing.</em></h2><h2 lang="fr">Un prix <em>simple.</em></h2>
   <p class="lead" lang="en">7 days free to try. Cancel anytime in Settings.</p>
   <p class="lead" lang="fr">7 jours gratuits pour essayer. Annulez quand vous voulez, dans Réglages.</p>
-  <p class="fin" lang="en">7-day free trial for a first subscription. Prices in US dollars. The exact price shows in your currency in the App Store before you confirm. Payment is charged to your Apple Account. Renews automatically unless cancelled at least 24 hours before the end of the period.</p>
-  <p class="fin" lang="fr">Essai gratuit de 7 jours pour un premier abonnement. Prix en dollars américains. Le prix exact s’affiche dans votre devise dans l’App Store avant que vous confirmiez. Le paiement est porté à votre compte Apple. Renouvellement automatique, sauf annulation au moins 24 heures avant la fin de la période.</p>
+  <div class="devise" role="group" aria-label="Currency / Devise"><button type="button" data-d="CA"><span lang="en">CA$ Canada</span><span lang="fr">$ CA Canada</span></button><button type="button" data-d="US"><span lang="en">US$ United States</span><span lang="fr">$ US États-Unis</span></button></div>
+  <p class="fin" lang="en">7-day free trial for a first subscription. <span data-prix="nom">Prices in Canadian dollars.</span> The exact price shows in your currency in the App Store before you confirm. Payment is charged to your Apple Account. Renews automatically unless cancelled at least 24 hours before the end of the period.</p>
+  <p class="fin" lang="fr">Essai gratuit de 7 jours pour un premier abonnement. <span data-prix="nom">Prix en dollars canadiens.</span> Le prix exact s’affiche dans votre devise dans l’App Store avant que vous confirmiez. Le paiement est porté à votre compte Apple. Renouvellement automatique, sauf annulation au moins 24 heures avant la fin de la période.</p>
   </div>
   <div class="prix vient">
     <div class="forfait reco"><span class="eti"><span lang="en">Best value</span><span lang="fr">Le meilleur prix</span></span>
       <div class="m"><span lang="en">Yearly</span><span lang="fr">Annuel</span></div>
-      <div class="v" lang="en">US$119.99 <small>per year</small></div><div class="v" lang="fr">119,99 $ US <small>par an</small></div>
-      <div class="d" lang="en">About US$10 a month · 33% less than monthly</div><div class="d" lang="fr">Environ 10 $ US par mois · 33 % de moins que le mensuel</div>
+      <div class="v" lang="en"><span data-prix="an">CA$149.99</span> <small>per year</small></div><div class="v" lang="fr"><span data-prix="an">149,99 $ CA</span> <small>par an</small></div>
+      <div class="d" lang="en"><span data-prix="eco">About CA$12.50 a month · 37% less than monthly</span></div><div class="d" lang="fr"><span data-prix="eco">Environ 12,50 $ CA par mois · 37 % de moins que le mensuel</span></div>
       <ul lang="en"><li>7-day free trial</li><li>Unlimited reports</li><li>Your logo on every PDF</li></ul>
       <ul lang="fr"><li>Essai gratuit de 7 jours</li><li>Rapports illimités</li><li>Votre logo sur chaque PDF</li></ul>
     </div>
     <div class="forfait">
       <div class="m"><span lang="en">Monthly</span><span lang="fr">Mensuel</span></div>
-      <div class="v" lang="en">US$14.99 <small>per month</small></div><div class="v" lang="fr">14,99 $ US <small>par mois</small></div>
+      <div class="v" lang="en"><span data-prix="mois">CA$19.99</span> <small>per month</small></div><div class="v" lang="fr"><span data-prix="mois">19,99 $ CA</span> <small>par mois</small></div>
       <div class="d" lang="en">No commitment</div><div class="d" lang="fr">Sans engagement</div>
       <ul lang="en"><li>7-day free trial</li><li>Unlimited reports</li><li>Cancel anytime</li></ul>
       <ul lang="fr"><li>Essai gratuit de 7 jours</li><li>Rapports illimités</li><li>Annulez quand vous voulez</li></ul>
@@ -326,6 +327,6 @@
     <a href="mailto:prior.support@icloud.com">prior.support@icloud.com</a></div>
   <p class="credit"><span lang="en">Car in the images: </span><span lang="fr">Auto des images : </span>« Cadillac XT6 Luxury 2023 (free), 3DShowroom, Sketchfab, CC-BY 4.0 » <span lang="en">(modified: badges removed)</span><span lang="fr">(modifiée : emblèmes retirés)</span> · <a href="https://sketchfab.com/3d-models/cadillac-xt6-luxury-2023-free-b6a0be0c32e343b4812ec47660142824">Sketchfab</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>. <span lang="en">Names and plates are made up.</span><span lang="fr">Noms et plaques inventés.</span></p>
 </div></footer>
-<script src="site.js?v=20261209k"></script>
+<script src="site.js?v=20261209m"></script>
 </body>
 </html>

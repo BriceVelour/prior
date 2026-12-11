@@ -1,7 +1,9 @@
 /* Prior · les pages secondaires (guides, aide, confidentialité), en plus d'accueil.css : même barre, mêmes boutons, même pied. */
 
 /* langue sur une page d'une seule langue : deux liens au lieu de deux boutons */
-.langue a{padding:4px 11px;font-size:13px;font-weight:600;color:var(--doux);text-decoration:none}
+.langue a{position:relative;min-width:44px;box-sizing:border-box;text-align:center;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--doux);text-decoration:none}
+.langue a::before{content:"";position:absolute;inset:-4px 0}
+.langue a:focus-visible{outline:2px solid var(--vert);outline-offset:3px}
 .langue a[aria-current]{background:var(--vert);color:var(--vert-fonce)}
 .barre nav a[aria-current="page"]{color:var(--texte)}
 
@@ -11,6 +13,7 @@
 .tete h1{font-size:clamp(38px,5.2vw,64px);line-height:1.02;margin:16px 0 18px;max-width:15em}
 .tete .chapeau{margin:0;max-width:34em}
 .tete .fil a{color:var(--vert);text-decoration:none}
+.point p a{display:inline-block;padding:13px 0;margin:-13px 0}
 .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font:13px ui-monospace,"SF Mono",Menlo,monospace;color:var(--pale)}
 .meta>span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--vert);margin-right:8px;vertical-align:1px}
 
@@ -25,7 +28,8 @@
 .texte li{margin:9px 0}.texte li::marker{color:var(--vert)}
 .texte b{color:var(--texte)}
 .avis{font-size:14px;color:var(--pale);border-top:1px solid var(--trait);padding-top:20px;margin-top:48px}
-.cote{position:sticky;top:92px;display:grid;gap:16px}
+/* la colonne reste collée ; si elle dépasse la fenêtre, elle défile toute seule (10/12/2026) */
+.cote{position:sticky;top:92px;display:grid;gap:16px;max-height:calc(100vh - 108px);overflow:auto;overscroll-behavior:contain;padding:4px 0}
 
 /* les cartes */
 .carte{background:var(--carte);border:1px solid var(--trait);border-radius:22px;padding:24px}
@@ -34,7 +38,8 @@
 .carte .btn{width:100%;justify-content:center}
 .carte .petit-mot{display:block;text-align:center;font-size:13px;color:var(--pale);margin-top:12px}
 .carte.cta{padding:0;overflow:hidden}
-.carte.cta .ecran{display:block;width:100%;height:250px;object-fit:cover;object-position:top;border-bottom:1px solid var(--trait)}
+.carte.cta .ecran{display:block;width:100%;height:160px;object-fit:cover;object-position:top;border-bottom:1px solid var(--trait)}
+@media (max-height:780px){.carte.cta .ecran{display:none}}
 .carte.cta .dedans{padding:22px 24px 24px}
 .carte .n,.point .n,.guide-g .n{font:600 12px ui-monospace,"SF Mono",Menlo,monospace;color:var(--vert);letter-spacing:.14em;text-transform:uppercase}
 .contact a{font-weight:600}
@@ -50,7 +55,7 @@
 
 /* aide */
 .corps .faq{max-width:none}
-.corps details:first-child{padding-top:0}
+.corps details:first-child summary{padding-top:0}
 
 /* la page des guides */
 .grille-guides{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
@@ -65,7 +70,7 @@
 @media(max-width:900px){
   .tete .w{padding-top:44px;padding-bottom:40px}
   .corps{grid-template-columns:1fr;gap:40px;padding-top:44px;padding-bottom:64px}
-  .cote{position:static}
+  .cote{position:static;max-height:none;overflow:visible;padding:0}
   .points,.grille-guides{grid-template-columns:1fr}
   .guide-g{min-height:0}
 }

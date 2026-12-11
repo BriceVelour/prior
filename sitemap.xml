@@ -1,12 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://priorapp.app/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://priorapp.app/?lang=fr</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://priorapp.app/guides/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://priorapp.app/support/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://priorapp.app/privacy/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://priorapp.app/guides/formulaire-inspection-vehicule/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://priorapp.app/guides/vehicle-inspection-form/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://priorapp.app/guides/client-accuse-rayure/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://priorapp.app/guides/document-pre-existing-damage/</loc><lastmod>2026-12-08</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://priorapp.app/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://priorapp.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://priorapp.app/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://priorapp.app/"/>
+  </url>
+  <url><loc>https://priorapp.app/guides/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://priorapp.app/guides/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://priorapp.app/guides/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://priorapp.app/guides/"/>
+  </url>
+  <url><loc>https://priorapp.app/support/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://priorapp.app/support/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://priorapp.app/support/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://priorapp.app/support/"/>
+  </url>
+  <url><loc>https://priorapp.app/privacy/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://priorapp.app/privacy/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://priorapp.app/privacy/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://priorapp.app/privacy/"/>
+  </url>
+  <url><loc>https://priorapp.app/guides/formulaire-inspection-vehicule/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://priorapp.app/guides/vehicle-inspection-form/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://priorapp.app/guides/formulaire-inspection-vehicule/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://priorapp.app/guides/vehicle-inspection-form/"/>
+  </url>
+  <url><loc>https://priorapp.app/guides/vehicle-inspection-form/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://priorapp.app/guides/vehicle-inspection-form/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://priorapp.app/guides/formulaire-inspection-vehicule/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://priorapp.app/guides/vehicle-inspection-form/"/>
+  </url>
+  <url><loc>https://priorapp.app/guides/client-accuse-rayure/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://priorapp.app/guides/document-pre-existing-damage/</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

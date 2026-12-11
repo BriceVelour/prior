@@ -365,8 +365,8 @@ th,td{padding-left:0}
 #entreprise:focus{outline:2px solid var(--vert);outline-offset:1px;border-color:transparent}
 #entreprise::placeholder{color:var(--pale);font-weight:400}
 .essai .local{margin:8px 0 18px;font-size:13px;color:var(--pale)}
-.imprime{margin-left:8px}
-@media (max-width:900px){.imprime{margin:10px 0 0}}
+.boutons{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/* 10/12 : en français le 2e bouton passe à la ligne ; l'écart vient du gap, plus jamais collé au bouton vert */
 @media print{
   html.impression body *{visibility:hidden!important}
   html.impression .feuille,html.impression .feuille *{visibility:visible!important}

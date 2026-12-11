@@ -91,9 +91,16 @@
   var pad = document.querySelector(".pad");
   if (pad) {
     var feuille = document.querySelector(".feuille"), copies = feuille.querySelectorAll("canvas");
-    var c = pad.getContext("2d"), trace = false, a = null;
+    var c = pad.getContext("2d"), trace = false, a = null, boite = null;
+    function garde(p) { if (!boite) boite = { x0: p.x, y0: p.y, x1: p.x, y1: p.y }; boite.x0 = Math.min(boite.x0, p.x); boite.y0 = Math.min(boite.y0, p.y); boite.x1 = Math.max(boite.x1, p.x); boite.y1 = Math.max(boite.y1, p.y); }
+    var avant = "";
     function taille() {
       var r = pad.getBoundingClientRect(), d = devicePixelRatio || 1;
+      // au téléphone, la barre d'adresse qui bouge au défilement envoie « resize » : on ne vide la signature que si la taille change vraiment
+      var cle = [Math.round(r.width), Math.round(r.height), d, feuille.offsetWidth].concat([].map.call(copies, function (k) { return k.offsetWidth + "/" + k.offsetHeight; })).join("x");
+      if (cle === avant) return;
+      if (avant) { boite = null; feuille.classList.remove("signee"); }
+      avant = cle;
       pad.width = r.width * d; pad.height = r.height * d; c.setTransform(d, 0, 0, d, 0, 0);
       c.lineWidth = 2.6; c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = "#111";
       copies.forEach(function (k) { var q = k.getBoundingClientRect(); k.width = q.width * d; k.height = q.height * d; });
@@ -101,21 +108,25 @@
     function pose() {
       copies.forEach(function (k) {
         var x = k.getContext("2d"); x.clearRect(0, 0, k.width, k.height);
-        // garder les proportions du trait : la signature tient dans la ligne
-        var s = Math.min(k.width / pad.width, k.height / pad.height) * 1.0;
-        x.drawImage(pad, 0, 0, pad.width * s, pad.height * s);
+        if (!boite) return;
+        // seulement ce qui est dessiné, proportions gardées : la signature remplit la ligne au lieu d'être écrasée dans un coin
+        var d = pad.width / pad.getBoundingClientRect().width, m = 3;
+        var sx = Math.max(0, (boite.x0 - m) * d), sy = Math.max(0, (boite.y0 - m) * d);
+        var sw = Math.min(pad.width - sx, (boite.x1 - boite.x0 + 2 * m) * d), sh = Math.min(pad.height - sy, (boite.y1 - boite.y0 + 2 * m) * d);
+        var s = Math.min(k.width / sw, k.height / sh);
+        x.drawImage(pad, sx, sy, sw, sh, 0, k.height - sh * s, sw * s, sh * s);
       });
       feuille.classList.add("signee");
     }
     function pt(e) { var r = pad.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-    pad.addEventListener("pointerdown", function (e) { trace = true; a = pt(e); pad.setPointerCapture(e.pointerId); });
+    pad.addEventListener("pointerdown", function (e) { trace = true; a = pt(e); garde(a); pad.setPointerCapture(e.pointerId); });
     pad.addEventListener("pointermove", function (e) {
       if (!trace) return; var b = pt(e);
-      c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); a = b;
+      c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); garde(b); a = b;
     });
     ["pointerup", "pointercancel"].forEach(function (t) { pad.addEventListener(t, function () { if (trace) { trace = false; pose(); } }); });
     document.querySelector(".efface").addEventListener("click", function () {
-      c.clearRect(0, 0, pad.width, pad.height);
+      c.clearRect(0, 0, pad.width, pad.height); boite = null;
       copies.forEach(function (k) { k.getContext("2d").clearRect(0, 0, k.width, k.height); });
       feuille.classList.remove("signee");
     });

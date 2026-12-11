@@ -130,6 +130,11 @@ h2 em{font-style:normal;color:var(--doux)}
 .feuille img{display:block;width:100%;border-radius:6px}
 .feuille .cache{position:absolute;left:6.3%;top:80.6%;width:42%;height:5.8%;background:#fff;opacity:0;transition:opacity .3s}
 .feuille canvas{position:absolute;left:6.3%;top:80.6%;width:42%;height:5.8%;pointer-events:none}
+/* ---- l'exemple ne peut jamais passer pour un vrai rapport : marque visible à l'écran ET à l'impression (10/12/2026) ---- */
+.feuille .filigrane{container-type:size;position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden;border-radius:6px}
+.feuille .filigrane span{transform:rotate(-32deg);font:800 4.6cqw/1 -apple-system,system-ui,sans-serif;letter-spacing:.08em;color:rgba(200,50,58,.38);border:3px solid rgba(200,50,58,.38);padding:.25em .5em;border-radius:8px;white-space:nowrap}
+@media print{html.impression .feuille .filigrane span{color:rgba(200,50,58,.35);border-color:rgba(200,50,58,.35);-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
 .feuille.signee .cache{opacity:1}
 .coche{list-style:none;padding:0;margin:0 0 28px}
 .coche li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--trait);font-size:16px}

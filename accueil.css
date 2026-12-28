@@ -187,7 +187,7 @@ td.p::before{content:"✓ ";color:var(--vert)}
 details{border-bottom:1px solid var(--trait)}
 summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--vert);font-size:24px;line-height:1;transition:transform .25s}
+summary::after{content:"+";color:var(--vert);font-size:24px;line-height:1;flex:none;align-self:flex-start;transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--doux);margin:-8px 0 20px;max-width:40em}
 

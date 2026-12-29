@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0C0E">
+<title>Prior · Êtes-vous protégé ?</title>
+<meta name="description" content="A customer blames you for a scratch. 7 questions to see what already protects you, and what leaves you exposed. Free, no account. Aussi en français.">
+<link rel="canonical" href="https://priorapp.app/quiz/">
+<link rel="alternate" hreflang="en" href="https://priorapp.app/quiz/?lang=en"><link rel="alternate" hreflang="fr" href="https://priorapp.app/quiz/?lang=fr"><link rel="alternate" hreflang="x-default" href="https://priorapp.app/quiz/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Prior"><meta property="og:title" content="A customer blames you for a scratch. Are you protected?"><meta property="og:description" content="7 questions for auto detailers. Free, no account. Aussi en français."><meta property="og:image" content="https://priorapp.app/media/partage.jpg"><meta property="og:url" content="https://priorapp.app/quiz/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+/* Mêmes couleurs, mêmes caractères et mêmes boutons que priorapp.app (accueil.css). */
+:root{--fond:#0B0C0E;--carte:#15171A;--carte2:#1C1F23;--texte:#F2F4F5;--doux:#A9B0B6;--pale:#868E95;--vert:#00D494;--vert-fonce:#04140E;--trait:rgba(255,255,255,.1);--ambre:#F2A93B;--rouge:#C93A3F;--mono:ui-monospace,"SF Mono",Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.55 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--vert);outline-offset:3px}
+.w{width:100%;max-width:1140px;margin:0 auto;padding:0 24px}
+header{position:relative;z-index:3}
+header .w{display:flex;align-items:center;height:68px;gap:14px}
+.marque{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.marque svg{width:30px;height:30px}
+.langue{margin-left:auto;display:inline-flex;border:1px solid var(--trait);border-radius:999px;background:rgba(11,12,14,.6)}
+.langue button{all:unset;cursor:pointer;box-sizing:border-box;min-width:48px;min-height:40px;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--doux);border-radius:999px}
+.langue button[aria-pressed=true]{background:var(--vert);color:var(--vert-fonce)}
+.langue button:focus-visible{outline:2px solid var(--vert);outline-offset:2px}
+main{flex:1;display:flex;flex-direction:column}
+.kick{font:600 12px var(--mono);letter-spacing:.16em;color:var(--vert);text-transform:uppercase}
+h1{font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.035em;margin:16px 0 20px;font-weight:800;max-width:11.5em;text-wrap:balance}
+h1:focus,h2:focus{outline:none}
+h1 em,h2 em{font-style:normal;color:var(--vert)}
+#accueil h1 em,#rt em{display:block}
+#rt.moyen em{color:var(--ambre)}#rt.bas em{color:#FF6B70}
+p,.choix span{text-wrap:pretty}
+.chapeau{font-size:20px;color:var(--doux);max-width:29em;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;background:var(--vert);color:var(--vert-fonce);font-weight:700;border-radius:999px;padding:12px 26px;text-decoration:none;font-size:16px;border:1px solid var(--vert);cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.creux{background:transparent;color:var(--texte);border-color:var(--trait)}
+.petit{font-size:14px;color:var(--doux);margin:18px 0 0;max-width:40em}
+
+/* 1 · l'accueil */
+#accueil{position:relative;flex:1;display:flex;align-items:center;margin-top:-68px;padding:110px 0 60px;overflow:hidden}
+#accueil .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#accueil::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,12,14,.94) 0%,rgba(11,12,14,.8) 45%,rgba(11,12,14,.25) 100%)}
+#accueil .w{position:relative;z-index:1}
+.credit{position:absolute;z-index:1;right:24px;bottom:16px;font-size:12px;color:var(--doux)}
+
+/* 2 · les questions */
+#quiz{flex:1;padding:clamp(16px,9vh,110px) 0 48px}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:72px;align-items:start}
+#q{min-height:2.24em;display:flex;align-items:flex-end}
+.pas{display:flex;align-items:center;gap:16px;font:600 13px var(--mono);color:var(--doux);font-variant-numeric:tabular-nums}
+.barre{flex:1;height:3px;border-radius:3px;background:var(--trait);overflow:hidden}
+.barre i{display:block;height:100%;width:100%;background:var(--vert);transform-origin:0 0;transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.025em;font-weight:750;margin:30px 0 10px;text-wrap:balance}
+.aide{color:var(--doux);margin:0 0 26px;max-width:34em}
+.choix{display:grid;gap:12px}
+.choix button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:66px;padding:14px 20px;background:var(--carte);border:1px solid var(--trait);border-radius:16px;transition:border-color .2s,background .2s}
+.choix button:hover{background:var(--carte2);border-color:rgba(255,255,255,.26)}
+.choix button:focus-visible{outline:2px solid var(--vert);outline-offset:3px}
+.choix .rond{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--pale);display:grid;place-items:center;transition:border-color .2s}
+.choix .rond::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--vert);transform:scale(0);transition:transform .2s}
+.choix [aria-checked=true]{border-color:var(--vert)}
+.choix [aria-checked=true] .rond{border-color:var(--vert)}.choix [aria-checked=true] .rond::after{transform:none}
+.retour{all:unset;box-sizing:border-box;padding:0 10px;margin-left:-10px;cursor:pointer;margin-top:18px;min-height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--doux);font-size:15px}
+.retour:hover{color:var(--texte)}.retour:focus-visible{outline:2px solid var(--vert);outline-offset:3px;border-radius:6px}
+.retour svg{width:18px;height:18px}
+.entre{animation:entre .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes entre{from{opacity:0;transform:translateY(14px)}}
+
+/* l'auto vue du dessus */
+.schema{display:block;width:100%;height:auto;max-height:66vh}
+.schema .c{fill:var(--carte);stroke:#5E666D;stroke-width:1.6;stroke-linejoin:round}
+.schema .v{fill:#262B30;stroke:#5E666D;stroke-width:1.2;stroke-linejoin:round}
+.schema .l{fill:none;stroke:#454C52;stroke-width:1.2;stroke-linecap:round}
+.schema .r{fill:#24282C}
+.schema{overflow:visible}
+.schema .orbite{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.2;stroke-dasharray:2 7;stroke-linecap:round}
+.pt circle{fill:var(--fond);stroke:#5E666D;stroke-width:1.6;transition:fill .3s,stroke .3s}
+.pt text{fill:var(--doux);font:700 14px var(--mono);text-anchor:middle;dominant-baseline:central;transition:fill .3s}
+.pt.ici circle{stroke:var(--texte);stroke-width:2.4}.pt.ici text{fill:var(--texte)}
+.pt.n2 circle{fill:var(--vert);stroke:var(--vert)}.pt.n1 circle{fill:var(--ambre);stroke:var(--ambre)}.pt.n0 circle{fill:var(--rouge);stroke:var(--rouge)}
+.pt.n2 text,.pt.n1 text{fill:#0B0C0E}.pt.n0 text{fill:#fff}
+.pt.ici.n0 circle,.pt.ici.n1 circle,.pt.ici.n2 circle{stroke:var(--texte)}
+
+/* 3 · le résultat */
+#resultat{padding:36px 0 72px}
+.haut{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;align-items:center}
+.haut h1{font-size:clamp(38px,5.2vw,62px)}
+.bilan{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0;padding:0;list-style:none;font-size:16px}
+.bilan li{display:flex;align-items:center;gap:10px}.bilan b{font:700 24px var(--mono);font-variant-numeric:tabular-nums}
+.bilan i{width:12px;height:12px;border-radius:50%}
+.bilan .n2 i{background:var(--vert)}.bilan .n1 i{background:var(--ambre)}.bilan .n0 i{background:var(--rouge)}
+.titre{font-size:clamp(24px,2.8vw,32px);margin:56px 0 6px}
+.liste{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--trait)}
+.liste li{display:grid;grid-template-columns:36px 210px minmax(0,1fr);gap:6px 20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--trait)}
+.liste .num{margin-top:-3px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--mono);align-self:start}
+.liste .n0 .num{background:#C93A3F;color:#fff}.liste .n1 .num{background:var(--ambre);color:#0B0C0E}
+.liste h3{margin:0;font-size:18px;line-height:1.35}
+.liste p,.cas p{text-wrap:pretty}.liste p{margin:0;color:var(--doux)}
+.liste p b{color:var(--texte);font-weight:600}
+.liste p+p{grid-column:3}
+.cas{margin-top:52px;padding:30px 32px;background:var(--carte);border:1px solid var(--trait);border-radius:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 36px;align-items:center}
+.cas .gros{font-size:clamp(26px,3vw,36px);line-height:1.12;margin-top:10px;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.cas p{margin:0;color:var(--doux);max-width:44em}
+.cas a{display:inline-block;padding:10px 0;font:500 12px/1.5 var(--mono);color:var(--pale);text-underline-offset:3px}.cas a:hover{color:var(--texte)}
+.fin{margin-top:56px}
+.fin p.lead{font-size:19px;color:var(--doux);max-width:34em;margin:0 0 24px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.bientot{color:var(--texte);font-weight:600;margin:20px 0 0}
+.bientot span{display:inline-block}
+#refaire{color:var(--texte);text-decoration:underline;text-underline-offset:4px;margin-top:10px}
+@media (max-width:900px){
+  .deux{grid-template-columns:1fr;gap:22px}.deux aside{order:-1}
+  .deux .schema{height:166px;width:auto;margin:0 auto}
+  #quiz{padding-top:4px}h2{margin-top:20px}#q{font-size:26px;min-height:3.36em;margin-top:14px}.aide{margin-bottom:18px}
+  .haut{grid-template-columns:1fr;gap:28px}.haut .schema{height:300px;width:auto;margin:0 auto}
+  .liste li{grid-template-columns:36px minmax(0,1fr);gap:8px 14px}.liste li>*:not(.num){grid-column:2}
+  #quiz .pt circle{r:29px}#quiz .pt text{font-size:35px}.haut .pt circle{r:21px}.haut .pt text{font-size:20px}
+  .deux aside{padding:10px 0 6px}
+  .cas{grid-template-columns:1fr;padding:24px}.bilan{gap:10px 18px;font-size:15px}
+  #accueil::after{background:rgba(11,12,14,.74)}
+}
+@media (min-width:600px) and (max-width:900px) and (min-height:900px){.deux .schema{height:340px}#quiz .pt circle{r:20px}#quiz .pt text{font-size:18px}#q{font-size:34px;min-height:2.24em}}
+@media (max-width:900px) and (max-height:740px){.deux aside{display:none}#quiz{padding-top:8px}.choix{gap:10px}.choix button{min-height:60px;padding:11px 18px}.retour{margin-top:8px}}
+@media (max-width:480px){.aide#aide{min-height:3.1em}h1{font-size:36px}.haut h1{font-size:36px}.w{padding:0 20px}.chapeau{font-size:18px}.actions .btn{width:100%}.credit{right:20px}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="marque" href="../"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22.37" fill="#121417"/><path fill="#F3F2F0" fill-rule="evenodd" d="M26.4 81.4V17.8H50A21.68 21.68 0 0 1 50 61.1H40.4V81.4ZM40.4 31.8H50A7.62 7.62 0 0 1 50 47.1H40.4Z"/><circle cx="66.6" cy="74.4" r="7.42" fill="#00D494"/></svg>Prior</a>
+  <span class="langue" role="group" aria-label="Langue / Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button></span>
+</div></header>
+<main>
+  <section id="accueil">
+    <img class="fond" src="../media/affiche.jpg" alt="">
+    <div class="w">
+      <div class="kick" data-t="kick"></div>
+      <h1 data-h="h1"></h1>
+      <p class="chapeau" data-t="chapeau"></p>
+      <button class="btn" id="go" type="button" data-t="go"></button>
+      <p class="petit" data-t="prive"></p>
+    </div>
+    <span class="credit" data-t="credit"></span>
+  </section>
+  <section id="quiz" hidden><div class="w deux">
+    <div>
+      <div class="pas"><span id="compte"></span><span class="barre"><i id="avance"></i></span></div>
+      <div id="carte">
+        <h2 id="q" tabindex="-1"></h2><p class="aide" id="aide"></p>
+        <div class="choix" role="radiogroup" aria-labelledby="q" id="choix"></div>
+      </div>
+      <button class="retour" id="retour" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t="retour"></span></button>
+    </div>
+    <aside id="s1"></aside>
+  </div></section>
+  <section id="resultat" hidden><div class="w" id="res"></div></section>
+</main>
+<script>
+"use strict";
+// Rien n'est envoyé ni gardé : les réponses vivent seulement dans cette page.
+const T = {
+ fr: { titre:"Prior · Êtes-vous protégé ?", kick:"Esthéticiens auto · 7 questions",
+  h1:"Un client vous accuse d’une rayure. <em>Êtes-vous protégé ?</em>",
+  chapeau:"Prior inspecte les autos. Ici, on inspecte votre méthode : ce qui vous protège déjà, et ce qui vous laisse à découvert.",
+  go:"Commencer", prive:"Environ une minute. Aucun compte, aucun courriel à donner. Vos réponses restent dans cette page.", credit:"Photo d’illustration", retour:"Retour",
+  sur:(a,b)=>`Question ${a} sur ${b}`, etat:["à découvert","à renforcer","en place"], point:"Point",
+  schema:"Votre méthode, vue du dessus",
+  v:{ bon:["Votre méthode <em>tient la route.</em>","Si un client revient avec une rayure, vous avez de quoi lui répondre, calmement."],
+      moyen:["Il reste <em>des failles.</em>","Vous avez de bonnes bases. Mais un client mécontent pourrait passer par les points ci-dessous."],
+      bas:["Ce pourrait être <em>votre parole contre la sienne.</em>","Aujourd’hui, vous pourriez avoir du mal à montrer que la rayure était déjà là. Ça se corrige dès la prochaine auto."] },
+  corr:"À corriger, dès la prochaine auto", corrS:"Ces gestes ne coûtent rien. Vous pouvez les faire avec ou sans Prior.", corr1:"Ce geste ne coûte rien. Vous pouvez le faire avec ou sans Prior.",
+  avec:"Avec Prior :", casT:"Un vrai cas",
+  cas:"Un lave-auto disait que le pare-chocs dépassait déjà avant le lavage. Le client a montré des photos prises avant. Le tribunal n’y a pas vu un pare-chocs qui dépasse, et il a ordonné au lave-auto de payer. Cette fois, la preuve était du côté du client.",
+  casG:"Les photos d’avant ont compté.", src:"Tribunal de règlement civil de la C.‑B., selon Daily Hive, 16 sept. 2026",
+  finT:"Tout ça, <em>en un seul tour de l’auto.</em>",
+  finBon:"Franchement, vous faites déjà l’essentiel. Prior rassemble vos photos, les marques et la signature dans un seul PDF, sans papier.",
+  fin:"Prior vous guide sur 8 photos, numérote les marques avec l’heure, fait signer le client et prépare le PDF.",
+  ex:"Voir un exemple de rapport", bientot:"<span>Bientôt sur l’App Store.</span> <span>Essai gratuit de 7 jours, puis abonnement.</span>", refaire:"Refaire le quiz", store:"Voir Prior sur l’App Store", essai7:"Essai gratuit de 7 jours, puis abonnement.",
+  avis:"Ce quiz donne des pratiques de terrain, pas un avis juridique. Aucune méthode ne garantit l’issue d’une dispute : pour un cas précis, parlez à un juriste ou à votre assureur." },
+ en: { titre:"Prior · Are you protected?", kick:"Auto detailers · 7 questions",
+  h1:"A customer blames you for a scratch. <em>Are you protected?</em>",
+  chapeau:"Prior inspects cars. Here, we inspect your process: what already protects you, and what leaves you exposed.",
+  go:"Start", prive:"About a minute. No account, no email needed. Your answers stay on this page.", credit:"Illustrative photo", retour:"Back",
+  sur:(a,b)=>`Question ${a} of ${b}`, etat:["exposed","partly covered","in place"], point:"Point",
+  schema:"Your process, seen from above",
+  v:{ bon:["Your process <em>holds up.</em>","If a customer comes back with a scratch, you have a calm, clear answer."],
+      moyen:["There are <em>still gaps.</em>","You have a solid base. But an unhappy customer could get through the points below."],
+      bas:["It could be <em>your word against theirs.</em>","Today, you might have a hard time showing the scratch was already there. You can fix that with your very next car."] },
+  corr:"To fix with your next car", corrS:"None of this costs anything. You can do it with or without Prior.", corr1:"It costs nothing. You can do it with or without Prior.",
+  avec:"With Prior:", casT:"A real case",
+  cas:"A car wash said the bumper was already sticking out before the wash. The customer showed photos taken before. The tribunal did not see a bumper sticking out in them, and ordered the car wash to pay. This time, the proof was on the customer’s side.",
+  casG:"The photos from before mattered.", src:"B.C. Civil Resolution Tribunal, per Daily Hive, Sept. 16, 2026",
+  finT:"All of it, <em>in one walk around the car.</em>",
+  finBon:"Honestly, you already do what matters most. Prior puts your photos, the marks and the signature in a single PDF, with no paper.",
+  fin:"Prior guides you through 8 photos, numbers each mark with the time, gets the customer’s signature and prepares the PDF.",
+  ex:"See a sample report", bientot:"<span>Coming soon to the App Store.</span> <span>7‑day free trial, then a subscription.</span>", refaire:"Take the quiz again", store:"See Prior on the App Store", essai7:"7‑day free trial, then a subscription.",
+  avis:"This quiz shares good shop practice, not legal advice. No process guarantees how a dispute ends: for a specific case, talk to a lawyer or your insurer." }
+};
+// Pour chaque question : [titre court, question, aide, [réponses : en place, à renforcer, à découvert], le geste gratuit, ce que Prior fait]
+const Q = [
+ { fr:["Le tour de l’auto","Faites-vous le tour de l’auto avant de commencer ?","Avant le premier coup de chiffon, même pour un client fidèle.",["Oui, à chaque auto","Parfois, si je vois quelque chose","Non, je commence tout de suite"],"Faites le même tour à chaque auto, toujours dans le même ordre.","le tour est guidé, angle par angle."],
+   en:["The walk-around","Do you walk around the car before you start?","Before the first wipe, even for a regular.",["Yes, every car","Sometimes, if I notice something","No, I get right to work"],"Do the same walk-around on every car, always in the same order.","the walk-around is guided, angle by angle."] },
+ { fr:["Les photos","Prenez-vous des photos de l’auto à son arrivée ?","L’auto au complet, pas seulement ce qui saute aux yeux.",["Oui, tous les côtés","Seulement les dommages que je vois","Non"],"Prenez 8 photos : l’avant, l’arrière, les côtés et les quatre coins.","8 photos guidées, sans angle oublié."],
+   en:["The photos","Do you take photos when the car arrives?","The whole car, not just what stands out.",["Yes, every side","Only the damage I notice","No"],"Take 8 photos: front, rear, both sides and all four corners.","8 guided photos, with no angle missed."] },
+ { fr:["La date et l’heure","Pourriez-vous montrer quand ces photos ont été prises ?","Une photo sans date se conteste facilement.",["Oui, la date et l’heure sont sur mon rapport","Il faudrait fouiller dans mon téléphone","Non, ou je n’ai pas de photos"],"Gardez les photos originales : votre téléphone y inscrit la date et l’heure.","l’heure de chaque photo est inscrite dans le rapport."],
+   en:["The date and time","Could you show when those photos were taken?","A photo with no date is easy to dispute.",["Yes, the date and time are on my report","I’d have to dig through my phone","No, or I have no photos"],"Keep the original photos: your phone records the date and time in them.","the time of each photo is written in the report."] },
+ { fr:["Les marques","Notez-vous les marques déjà présentes ?","Rayures, bosses, éclats, jantes frottées.",["Oui, chacune avec son endroit","En gros, ou de mémoire","Non"],"Donnez à chaque marque un numéro et un endroit : « 1, porte avant droite ».","touchez l’écran, la marque se pose sur la photo et sur le schéma."],
+   en:["The marks","Do you write down the marks already there?","Scratches, dents, chips, curb rash.",["Yes, each one with its location","Roughly, or from memory","No"],"Give each mark a number and a location: “1, front right door”.","touch the screen and the mark lands on the photo and the diagram."] },
+ { fr:["La signature","Le client signe-t-il avant le travail ?","Une signature après coup est bien plus facile à contester.",["Oui, avant que je commence","Je lui en parle, sans signature","Non"],"Montrez les marques, puis faites signer : « Ces marques étaient déjà là à l’arrivée. »","le client signe au doigt, sur votre iPhone."],
+   en:["The signature","Does the customer sign before the work?","A signature after the fact is much easier to dispute.",["Yes, before I start","I mention it, without a signature","No"],"Show the marks, then have them sign: “These marks were already there on arrival.”","the customer signs with a finger, on your iPhone."] },
+ { fr:["La copie du client","Le client reçoit-il sa copie ?","Ce qu’il a déjà reçu est plus difficile à contester.",["Oui, tout de suite","Seulement s’il la demande","Non"],"Envoyez-lui les photos et les marques par texto avant de commencer.","le PDF part par texto ou par courriel."],
+   en:["The customer’s copy","Does the customer get a copy?","It’s harder to dispute something they already received.",["Yes, right away","Only if they ask","No"],"Text them the photos and the marks before you start.","the PDF goes out by text or email."] },
+ { fr:["Retrouver la preuve","Trois semaines plus tard, retrouvez-vous son dossier ?","Le client est revenu, et il attend devant vous.",["Oui, en moins d’une minute","Oui, en cherchant longtemps","Probablement pas"],"Rangez chaque dossier par nom ou par plaque, et gardez-le tant qu’un client peut encore réclamer. Le délai change selon l’endroit.","cherchez par nom ou par plaque."],
+   en:["Finding the proof","Three weeks later, can you find a customer’s file?","They’re back, and waiting in front of you.",["Yes, in under a minute","Yes, after a long search","Probably not"],"File every job by name or plate, and keep it for as long as a customer could still make a claim. The time limit depends on where you are.","search by name or plate."] }
+];
+// Le jour de la sortie : passer SORTI à true. Le lien de l'App Store paraît et « Bientôt » disparaît.
+const SORTI = true, STORE = "https://apps.apple.com/app/id6844803716";
+const $ = s => document.querySelector(s), N = Q.length;
+let L = "fr", i = 0, rep = Array(N).fill(null), ecran = "accueil", bloque = false;
+{ let g = null; try { g = localStorage.getItem("prior.lang"); } catch (e) {} const q = new URLSearchParams(location.search).get("lang") || g || navigator.language || "en"; L = /^fr/i.test(q) ? "fr" : "en"; }
+const fin = s => L === "fr" ? s.replace(/ ([?!:;»$])/g, "\u00a0$1").replace(/-(vous|il)\b/g, "\u2011$1").replace(/-t\u2011il/g, "\u2011t\u2011il").replace(/« /g, "«\u00a0").replace(/(\d) (\d{3})/g, "$1\u00a0$2") : s;
+
+function schema(actuel) {
+  const pts = Q.map((_, k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / N, x = 170 + 146 * Math.cos(a), y = 245 + 222 * Math.sin(a), n = rep[k];
+    return `<g class="pt${n === null ? "" : " n" + n}${k === actuel ? " ici" : ""}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${k + 1}</text></g>`; }).join("");
+  return `<svg class="schema" viewBox="0 0 340 490" role="img" aria-label="${T[L].schema}"><ellipse class="orbite" cx="170" cy="245" rx="146" ry="222"/>
+  <rect class="r" x="99" y="134" width="16" height="50" rx="6"/><rect class="r" x="225" y="134" width="16" height="50" rx="6"/><rect class="r" x="99" y="312" width="16" height="50" rx="6"/><rect class="r" x="225" y="312" width="16" height="50" rx="6"/>
+  <path class="c" d="M106 205l-13 5q-4 2-3 6l1 6 15-3zM234 205l13 5q4 2 3 6l-1 6-15-3z"/>
+  <path class="c" d="M170 88c27 0 49 6 57 22 6 13 8 36 8 62v148c0 30-2 52-8 64-7 13-29 18-57 18s-50-5-57-18c-6-12-8-34-8-64V172c0-26 2-49 8-62 8-16 30-22 57-22z"/>
+  <path class="l" d="M127 104c-6 22-8 48-7 76M213 104c6 22 8 48 7 76M170 200v0"/>
+  <path class="v" d="M118 204c16-13 34-18 52-18s36 5 52 18l-9 34c-13-5-28-7-43-7s-30 2-43 7z"/>
+  <path class="v" d="M127 340c13 4 28 6 43 6s30-2 43-6l7 24c-13 9-31 13-50 13s-37-4-50-13z"/>
+  <path class="v" d="M115 216l8 30v84l-8 22zM225 216l-8 30v84l8 22z"/>
+  <path class="l" d="M115 288h8M217 288h8M136 250c22-4 46-4 68 0M136 330c22 3 46 3 68 0"/>
+  <path class="l" d="M117 122c4-8 10-13 19-15M223 122c-4-8-10-13-19-15M116 380c4 6 10 10 18 12M224 380c-4 6-10 10-18 12" style="stroke:#8B949B;stroke-width:3"/>
+  ${pts}</svg>`;
+}
+function montre(e) { ecran = e; ["accueil", "quiz", "resultat"].forEach(x => $("#" + x).hidden = x !== e); }
+function question(anime) {
+  const q = Q[i][L];
+  $("#compte").textContent = T[L].sur(i + 1, N); $("#avance").style.transform = `scaleX(${(i + 1) / N})`;
+  $("#q").textContent = fin(q[1]); $("#aide").textContent = fin(q[2]);
+  const c = $("#choix"); c.replaceChildren();
+  q[3].forEach((t, k) => { const b = document.createElement("button"), n = 2 - k, r = document.createElement("span"), s = document.createElement("span"); r.className = "rond"; s.textContent = fin(t); b.append(r, s);
+    b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", rep[i] === n); b.tabIndex = (rep[i] === null ? k === 0 : rep[i] === n) ? 0 : -1;
+    b.onclick = () => repond(n); c.append(b); });
+  $("#s1").innerHTML = schema(i);
+  if (anime) { const k = $("#carte"); k.classList.remove("entre"); void k.offsetWidth; k.classList.add("entre"); }
+}
+function repond(n) {
+  if (bloque) return; bloque = true; rep[i] = n;
+  [...$("#choix").children].forEach((b, k) => b.setAttribute("aria-checked", 2 - k === n)); $("#s1").innerHTML = schema(i);
+  setTimeout(() => { bloque = false; if (i < N - 1) { i++; question(true); $("#q").focus({ preventScroll: true }); } else resultat(true); if (matchMedia("(max-width:900px)").matches || ecran === "resultat") scrollTo(0, 0); }, 480);
+}
+// Le verdict : sans photos, ou avec 3 points à découvert, c'est parole contre parole. « Tient la route » exige 0 point à découvert et 1 seul à renforcer.
+function verdict(r) { const z = r.filter(n => n === 0).length, d = r.filter(n => n === 1).length; return r[1] === 0 || z >= 3 ? "bas" : z === 0 && d <= 1 ? "bon" : "moyen"; }
+function resultat(neuf) {
+  const t = T[L], v = verdict(rep), n = k => rep.filter(x => x === k).length;
+  const faibles = Q.map((q, k) => ({ q: q[L], k, n: rep[k] })).filter(o => o.n < 2).sort((a, b) => a.n - b.n || a.k - b.k);
+  $("#res").innerHTML = `<div class="haut${neuf ? " entre" : ""}"><div><div class="kick">${t.schema}</div><h1 tabindex="-1" id="rt" class="${v}">${fin(t.v[v][0])}</h1><p class="chapeau">${fin(t.v[v][1])}</p>
+    <ul class="bilan">${[2, 1, 0].filter(k => n(k)).map(k => `<li class="n${k}"><i></i><b>${n(k)}</b>${t.etat[k]}</li>`).join("")}</ul></div>${schema(-1)}</div>
+    ${faibles.length ? `<h2 class="titre">${t.corr}</h2><p class="aide" style="margin:0">${faibles.length > 1 ? t.corrS : t.corr1}</p><ol class="liste">${faibles.map(o => `<li class="n${o.n}"><span class="num" aria-label="${t.point} ${o.k + 1}, ${t.etat[o.n]}">${o.k + 1}</span><h3>${fin(o.q[0])}</h3><p><b>${fin(o.q[4])}</b></p><p>${fin(t.avec + " " + o.q[5])}</p></li>`).join("")}</ol>` : ""}
+    <div class="cas"><div><div class="kick" style="color:var(--doux)">${t.casT}</div><div class="gros">${fin(t.casG)}</div></div><div><p>${fin(t.cas)}</p><a href="https://dailyhive.com/vancouver/bc-car-wash-tribunal-damage" target="_blank" rel="noopener">${t.src}</a></div></div>
+    <div class="fin"><h2>${t.finT}</h2><p class="lead">${fin(v === "bon" ? t.finBon : t.fin)}</p>
+    <div class="actions">${SORTI ? `<a class="btn" href="${STORE}">${t.store}</a>` : ""}<a class="btn${SORTI ? " creux" : ""}" href="../?lang=${L}#rapport">${t.ex}</a></div>
+    <p class="bientot">${SORTI ? t.essai7 : t.bientot}</p><button class="retour" id="refaire" type="button">${t.refaire}</button><p class="petit">${fin(t.avis)}</p></div>`;
+  $("#refaire").onclick = () => { rep.fill(null); i = 0; montre("quiz"); question(true); scrollTo(0, 0); $("#q").focus({ preventScroll: true }); };
+  if (neuf) { montre("resultat"); $("#rt").focus({ preventScroll: true }); }
+}
+function langue(l) {
+  L = l; document.documentElement.lang = l; document.title = T[l].titre; $(".marque").href = "../?lang=" + l;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = fin(T[l][e.dataset.t])); document.querySelectorAll("[data-h]").forEach(e => e.innerHTML = fin(T[l][e.dataset.h]));
+  document.querySelectorAll(".langue button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  if (ecran === "quiz") question(false); if (ecran === "resultat") resultat(false);
+}
+document.querySelectorAll(".langue button").forEach(b => b.onclick = () => { try { localStorage.setItem("prior.lang", b.dataset.l); } catch (e) {} try { const u = new URL(location.href); u.searchParams.set("lang", b.dataset.l); history.replaceState(null, "", u); } catch (e) {} langue(b.dataset.l); });
+$("#go").onclick = () => { montre("quiz"); question(true); scrollTo(0, 0); $("#q").focus({ preventScroll: true }); };
+$("#retour").onclick = () => { if (bloque) return; if (i) { i--; question(true); $("#q").focus({ preventScroll: true }); } else { montre("accueil"); $("#go").focus(); } scrollTo(0, 0); };
+$("#choix").onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const b = [...e.currentTarget.children], k = (b.indexOf(document.activeElement) + d + b.length) % b.length; b.forEach((x, j) => x.tabIndex = j === k ? 0 : -1); b[k].focus(); };
+langue(L);
+</script>
+</body>
+</html>

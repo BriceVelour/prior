@@ -300,7 +300,8 @@ th,td{padding-left:0}
 .guide{position:relative;background:none;border:0;border-bottom:1px solid var(--trait);border-radius:0;padding:24px 44px 24px 0}
 .guide::after{content:"→";position:absolute;right:4px;top:24px;font-size:20px;color:var(--vert);transition:transform .2s}
 .guide:hover{transform:none}.guide:hover::after{transform:translateX(5px)}
-.guide b{margin-top:0}
+.guide b{margin-top:0;text-wrap:balance}
+@media (min-width:901px){.guides.trois{grid-template-columns:repeat(3,1fr)}}
 .probleme .points{gap:0;margin-top:6px}
 .probleme .points button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
 .probleme .points button::before{content:"";width:26px;height:6px;border-radius:999px;background:color-mix(in srgb,var(--texte) 22%,transparent);transition:background .3s,width .3s}

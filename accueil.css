@@ -400,7 +400,7 @@ button.btn{font:700 15px/1.6 -apple-system,system-ui,"Segoe UI",Roboto,sans-seri
 .credit a{display:inline-block;padding:13px 0;margin:-13px 0}
 /* 14 : le contour du clavier partout */
 .essai button.lien:focus-visible,.pub .son:focus-visible,.autre-devise .lien:focus-visible{outline:2px solid var(--vert);outline-offset:3px}
-/* 5 : jusqu'au lancement */
+/* 5 : le lien de l'App Store */
 .lancement{grid-column:2;margin:18px 0 0;font-size:14px;font-weight:600;color:var(--texte)}
 /* 27 : les points du carrousel des étapes, comme ceux des vrais cas (téléphone seulement) */
 .histoire .points{display:none}
@@ -423,3 +423,10 @@ button.btn{font:700 15px/1.6 -apple-system,system-ui,"Segoe UI",Roboto,sans-seri
 .fil a{display:inline-block;padding:15px 0;margin:-15px 0}
 /* 12 : le pied en deux colonnes au téléphone, le courriel sur sa ligne */
 @media (max-width:640px){footer .liens{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}footer .liens a[href^="mailto"]{grid-column:1/-1}footer .liens>span{grid-column:1/-1}}
+
+/* Les liens vers l'App Store */
+a.bientot{text-decoration:none;transition:transform .2s,border-color .2s}
+a.bientot:hover{transform:translateY(-1px);border-color:var(--vert)}
+.lancement a{display:inline-block;padding:10px 0;color:var(--texte);text-decoration:underline;text-underline-offset:4px}
+.lancement a:hover{color:var(--vert)}
+a.magasin:focus-visible{outline:2px solid var(--vert);outline-offset:3px}
